@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YENELUNE — Little Flower Shop</title>
+<style>
+:root{--ink:#705244;--dark:#523a30;--cream:#fff7e8;--paper:#fffcf4;--pink:#edc1c4;--gold:#f5d78f;--sage:#d0dfc7;--lav:#ded5ed;--line:#b28b72}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"Trebuchet MS","Arial Rounded MT Bold",sans-serif;background:#f7edda;min-height:100dvh}button,input{font:inherit}button{cursor:pointer;color:var(--ink);border:1.5px solid var(--line);background:var(--paper);border-radius:15px;font-weight:700;box-shadow:0 3px 0 #bc9a80;transition:transform .15s,background .15s}button:active{transform:translateY(2px);box-shadow:0 1px 0 #bc9a80}button:hover{background:#fff0d0}button:focus-visible,input:focus-visible{outline:3px solid #ab85b5;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed;transform:none}header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 28px;background:var(--paper);border-bottom:1.5px solid #dfc8ad;position:relative;z-index:3}.brand{display:flex;align-items:center;gap:12px}.moon{width:43px;height:43px;border-radius:50%;background:var(--gold);border:1.5px solid var(--line);font-size:30px;display:grid;place-items:center}.brand h1{font-family:Georgia,serif;font-size:27px;margin:0;letter-spacing:-1px;color:var(--dark);font-weight:normal}.brand small{font-size:12px;color:#99755e;letter-spacing:.1em}.stats{display:flex;align-items:center;gap:11px;flex-wrap:wrap;justify-content:flex-end}.stat{display:flex;align-items:center;gap:8px;min-width:104px;background:#f8ead4;border-radius:15px;padding:8px 13px;line-height:1.15}.stat b{font-size:18px}.stat small{display:block;font-size:11px;color:#9d7b62;text-transform:uppercase;letter-spacing:.04em}.stat .symbol{font-size:22px}.stat:nth-child(2){background:var(--sage)}.stat:nth-child(3){background:var(--lav)}.reset{border:none;background:transparent;box-shadow:none;padding:8px;font-size:22px}
+.stage{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:calc(100dvh - 91px);overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#fff7e8 40%,#f8ecd6 90%)}.scene{position:relative;width:min(98%,1150px);margin:0 auto;aspect-ratio:1672/941;flex-shrink:0}.scene img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply}.scene-wrap{flex:1;display:grid;align-content:center;position:relative;min-height:0}.scene-caption{position:absolute;left:26px;top:22px;z-index:1;max-width:255px}.scene-caption .daylabel{font-family:Georgia,serif;font-size:24px;line-height:1.15;margin:0 0 7px}.scene-caption p{font-size:13px;margin:0;color:#95705e}.hint{position:absolute;right:28px;top:22px;padding:11px 14px;background:#fffbef;border:1px solid #dfc5a9;border-radius:16px;max-width:210px;z-index:1;font-size:13px;box-shadow:0 3px 0 #eedcc3}.hint strong{display:block;font-size:15px;margin-bottom:4px}.hotspot{position:absolute;border-radius:50%;width:39px;height:39px;background:#ffebba;border:1.5px solid #ad826b;font-size:20px;z-index:2;display:grid;place-items:center;box-shadow:0 3px 0 #af896d;animation:bob 3s ease-in-out infinite}.hotspot::after{content:attr(data-label);position:absolute;bottom:44px;white-space:nowrap;background:var(--paper);border:1px solid #d7bda1;border-radius:10px;padding:4px 8px;font-size:12px;opacity:0;pointer-events:none}.hotspot:hover::after,.hotspot:focus-visible::after{opacity:1}.hs-product{top:45%;left:78%}.hs-stock{top:62%;left:45%;animation-delay:.5s}.hs-ledger{top:55%;left:32%;animation-delay:1s}.sparkle{position:absolute;pointer-events:none;color:#d1a75e;font-size:26px;animation:twinkle 4s infinite}.sp1{left:11%;top:34%}.sp2{right:10%;top:20%;animation-delay:1s}.sp3{right:19%;bottom:15%;animation-delay:2s}.ribbon{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 24px 17px;z-index:3}.toolbar{display:flex;gap:8px;background:var(--paper);border:1.5px solid #d6bba1;border-radius:23px;padding:9px;box-shadow:0 4px 0 #e3cbb1}.tool{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border:1px solid transparent;box-shadow:none;min-width:80px;padding:7px 9px;background:transparent;border-radius:13px;font-size:13px}.tool:hover{background:#f7e6d0}.tool .ico{font-size:23px;line-height:1.1}.tool:nth-child(1){background:#f2d3d0}.tool:nth-child(2){background:#e6eddb}.tool:nth-child(3){background:#e9def1}.tool:nth-child(4){background:#f8e6bd}.tool:nth-child(5){background:#f5e1d4}.daybtn{background:#f4d18b;min-height:66px;padding:13px 24px;font-size:17px;border-radius:19px;min-width:168px}.daybtn small{display:block;font-size:11px;font-weight:400}.flow{font-size:12px;max-width:140px;color:#a17c61}.flow b{font-size:14px;display:block;color:var(--ink)}footer{padding:6px 24px 13px;display:flex;justify-content:center;font-size:11px;color:#b09277}
+.overlay{position:fixed;z-index:10;inset:0;background:#66473855;display:grid;place-items:center;padding:18px;backdrop-filter:blur(3px)}.overlay[hidden]{display:none}.panel{width:min(780px,100%);max-height:87dvh;overflow:auto;background:var(--paper);border:2px solid #a77e63;border-radius:26px;box-shadow:0 8px 0 #916d55aa,0 24px 40px #563d2c33;padding:25px}.panel-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:17px}.panel h2{font:normal 28px Georgia,serif;margin:0;color:var(--dark)}.panel p{margin:7px 0;color:#927362;font-size:14px;line-height:1.5}.close{border-radius:50%;background:var(--pink);width:38px;height:38px;font-size:25px;flex-shrink:0}.product-tabs{display:flex;gap:8px;margin-bottom:18px}.product-tabs button{padding:9px 12px;background:#f7ead3;flex:1;box-shadow:none;font-size:14px}.product-tabs button.active{background:var(--pink);border-color:#ac766d}.product-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:22px;align-items:center}.product-art{height:195px;border-radius:18px;display:grid;place-items:center;background:#f8e4dc;font-size:104px;border:1.5px solid #d7af9e}.product-info h3{font:normal 24px Georgia,serif;margin:0}.price-line{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;font-weight:bold}.price-line b{font:normal 25px Georgia,serif}.range{width:100%;accent-color:#c28e95;margin:17px 0}.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.figure{border-radius:13px;background:var(--sage);padding:12px 8px;text-align:center}.figure:nth-child(2){background:var(--pink)}.figure:nth-child(3){background:#f8e4b9}.figure small{display:block;font-size:12px}.figure b{display:block;font-size:20px;margin-top:3px}.list{display:grid;gap:10px}.item{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:12px;background:#f9eedb;border:1px solid #e5ceb5;padding:12px;border-radius:15px}.item .item-icon{font-size:34px;text-align:center}.item small{display:block;margin-top:4px;color:#9b7860;font-size:12px}.item button{background:var(--sage);padding:9px 12px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.actions button,.primary{padding:11px 22px;background:var(--gold)}.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.report-grid .figure{padding:18px 10px}.report-row{display:grid;grid-template-columns:1.5fr .6fr .7fr;gap:8px;padding:10px 5px;border-bottom:1px solid #ead7bd}.report-row span:last-child{text-align:right}.notice{background:#f8e8bd;border:1px solid #dacc9d;border-radius:14px;padding:12px;margin-top:12px;line-height:1.5}.case-options{display:grid;gap:9px;margin-top:15px}.case-options button{text-align:left;padding:12px;background:#f8eddf}.case-options button.correct{background:var(--sage)}.case-options button.wrong{background:var(--pink)}.statusmsg{position:fixed;z-index:20;left:50%;top:100px;transform:translateX(-50%);background:#fffbec;border:1.5px solid #b89578;box-shadow:0 4px 0 #d2b69b;border-radius:15px;padding:12px 20px;max-width:90vw;text-align:center;font-weight:bold}.statusmsg[hidden]{display:none}@keyframes bob{50%{transform:translateY(-4px)}}@keyframes twinkle{50%{opacity:.25;transform:scale(.85)}}@media(min-width:1050px) and (max-height:780px){.scene{width:min(86%,1000px)}.scene-caption{top:12px}.hint{top:12px}.ribbon{padding-bottom:10px}}@media(max-width:760px){header{padding:12px;gap:8px;align-items:flex-start;flex-direction:column}.brand h1{font-size:23px}.stats{justify-content:flex-start;gap:5px;width:100%}.stat{min-width:0;padding:7px 10px;flex:1}.stat b{font-size:15px}.stat .symbol{font-size:17px}.scene-caption{position:static;margin:15px 15px 0;max-width:none}.scene-caption .daylabel{font-size:20px}.hint{position:static;margin:5px 15px 0;max-width:none;font-size:12px}.hint strong{display:inline;font-size:12px}.scene-wrap{align-content:center;min-height:300px}.ribbon{padding:0 9px 15px;flex-direction:column}.toolbar{width:100%;gap:5px;justify-content:space-between;padding:6px}.tool{min-width:0;flex:1;font-size:10px;padding:6px 3px}.tool .ico{font-size:20px}.flow{display:none}.daybtn{width:100%;min-height:46px;font-size:15px;padding:9px}.daybtn small{display:none}.hotspot{width:30px;height:30px;font-size:15px}.panel{padding:17px;max-height:90dvh}.product-layout{grid-template-columns:1fr}.product-art{height:135px;font-size:72px}.product-tabs button{font-size:12px;padding:8px 5px}.panel h2{font-size:24px}.item{grid-template-columns:35px 1fr auto;padding:10px;gap:9px}.item button{font-size:12px;padding:8px}.report-grid .figure b{font-size:16px}.figure small{font-size:11px}.stage{min-height:calc(100dvh - 135px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Study Garden: a little focus ritual in the same illustrated palette. */
+.tool.garden-tool{background:#dce8cf;position:relative}.tool.garden-tool .ico{color:#648259}
+.garden-tool .garden-live{font-size:10px;color:#526d48;line-height:1;font-weight:bold}.garden-tool .garden-live:empty{display:none}
+.garden-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:stretch}
+.garden-terrace{min-height:270px;position:relative;border-radius:20px;background:linear-gradient(#ffecc7 0 66%,#e5ecd5 66%);border:1.5px solid #d3ad87;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px}
+.garden-terrace::before{content:"☾";position:absolute;top:12px;right:19px;font-family:Georgia,serif;font-size:43px;color:#cfac67}.garden-terrace::after{content:"✦";position:absolute;left:22px;top:31px;font-size:20px;color:#e4bf80}
+.garden-caption{font:italic 16px Georgia,serif;color:#725943;z-index:1}.plant-art{position:relative;width:128px;height:158px;display:block;flex-shrink:0}
+.plant-pot{position:absolute;bottom:0;left:30px;width:68px;height:48px;background:#d7a28b;border:2px solid #8c6756;border-radius:7px 7px 21px 21px;box-shadow:inset -8px 0 #c48b75;z-index:2}
+.plant-pot::before{content:"";position:absolute;top:-7px;left:-5px;width:74px;height:12px;background:#edbaa0;border:2px solid #8c6756;border-radius:8px}
+.plant-stem{position:absolute;left:61px;bottom:48px;width:6px;height:73px;background:#809b66;border:1px solid #66804e;border-radius:5px;transform-origin:bottom;transform:scaleY(var(--growth,1));transition:transform .65s}
+.plant-stem::before,.plant-stem::after{content:"";position:absolute;width:27px;height:14px;background:#a6b77c;border:1.5px solid #6e8957;border-radius:90% 15% 90% 15%;top:24px;left:4px;transform:rotate(-19deg)}
+.plant-stem::after{left:-26px;top:41px;transform:rotate(35deg) scaleX(-1)}
+.plant-flower{position:absolute;left:35px;top:6px;width:58px;height:58px;transform:scale(var(--bloom,1));transform-origin:50% 75%;transition:transform .6s;z-index:1}
+.petal{position:absolute;left:20px;top:1px;width:20px;height:30px;background:var(--petal,#e8b3c3);border:1.5px solid var(--petal-line,#ae7b86);border-radius:52% 52% 40% 40%;transform-origin:50% 28px;transform:rotate(calc(var(--i)*60deg))}
+.flower-heart{position:absolute;left:22px;top:23px;width:15px;height:15px;background:#f0d48a;border:1.5px solid #b78b59;border-radius:50%}
+.plant-art.lavender .petal{width:16px;height:25px;left:22px;border-radius:65%;background:#c7b2df}.plant-art.tree .plant-flower{background:#a9bf86;border:2px solid #718b59;border-radius:47% 48% 40% 45%;width:70px;height:64px;left:28px;top:3px;box-shadow:inset -10px -7px #93b078}.plant-art.tree .petal,.plant-art.tree .flower-heart{display:none}.plant-art.tree .plant-stem{background:#987357;border-color:#73543e;width:8px}
+.garden-selection{display:grid;gap:12px}.garden-selection label{font-weight:bold;font-size:14px}.garden-selection input,.garden-selection select{padding:10px 12px;width:100%;border:1.5px solid #c6aa8b;border-radius:12px;background:#fff9e9;color:var(--ink);font:inherit}
+.seed-options{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.seed{padding:7px 3px;background:#f6e8d2;box-shadow:none;border-radius:10px;font-size:11px}.seed b{display:block;font-size:22px;margin-bottom:5px}.seed.selected{background:var(--sage);border-color:#8ca275}
+.duration-row{display:flex;gap:7px;align-items:center}.duration-row button{padding:8px;flex:1;box-shadow:none;background:#f8e9c9}.duration-row button.selected{background:#f1cb90}.duration-row input{width:83px;min-width:0}
+.focus-clock{text-align:center;font:normal 43px Georgia,serif;font-variant-numeric:tabular-nums;color:var(--dark);letter-spacing:1px;line-height:1.2;margin:5px 0}
+.focus-track{height:11px;border:1px solid #a6b68c;border-radius:10px;background:#eef1dd;overflow:hidden}.focus-track span{height:100%;display:block;background:#90ad73;border-radius:10px;transition:width .5s}
+.garden-buttons{display:flex;gap:8px;margin-top:7px;flex-wrap:wrap}.garden-buttons button{flex:1;padding:10px 12px;background:#f4d89c}.garden-buttons button.secondary{background:#f5e3d6}
+.garden-summary{display:flex;justify-content:space-between;gap:9px;margin:16px 0 9px;padding:10px 12px;border:1px solid #dfc6a9;border-radius:14px;background:#f8ecd7}.garden-summary b{font-size:19px}.garden-summary span{font-size:12px;display:block}
+.garden-collection{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;max-height:210px;overflow:auto}.garden-tile{text-align:center;padding:8px 5px;border-radius:13px;background:#eaf0dc;border:1px solid #c5d1b3;overflow:hidden}.garden-mini{height:79px;display:flex;justify-content:center;overflow:hidden}.garden-tile .plant-art{transform:scale(.5);transform-origin:top center;height:158px;width:128px;margin:0}.garden-tile strong{font-size:12px;display:block}.garden-tile small{font-size:10px;color:#92745b;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.garden-empty{color:#99806a;font-size:13px;padding:12px 0}.garden-label{font:normal 22px Georgia,serif;margin:13px 0 5px}
+@media(max-width:760px){.garden-layout{grid-template-columns:1fr}.garden-terrace{min-height:198px;padding:12px}.garden-terrace .plant-art{transform:scale(.84);transform-origin:center bottom}.garden-terrace .garden-caption{font-size:14px}.garden-selection{gap:9px}.focus-clock{font-size:36px}.toolbar{overflow:auto}.tool{min-width:48px}.garden-summary b{font-size:16px}.garden-summary span{font-size:10px}}
+
+/* The illustrated shop has seven gentle ambient lighting palettes. */
+.stage{background:radial-gradient(ellipse at 52% 43%,var(--sky-center,#fff7e8) 25%,var(--sky-edge,#f8ecd6) 94%);transition:background .8s ease}
+.scene img{filter:var(--art-filter,none);transition:filter .9s ease}
+html[data-phase="dawn"]{--sky-center:#fff2d9;--sky-edge:#f1ccce;--art-filter:sepia(.09) saturate(.85) brightness(1.015)}
+html[data-phase="morning"]{--sky-center:#fff8e9;--sky-edge:#f8e9cf;--art-filter:brightness(1.025) saturate(.99)}
+html[data-phase="noon"]{--sky-center:#fffdec;--sky-edge:#f8edc7;--art-filter:brightness(1.075) saturate(.86)}
+html[data-phase="afternoon"]{--sky-center:#ffefd6;--sky-edge:#eed4b4;--art-filter:sepia(.14) saturate(1.05) brightness(.99)}
+html[data-phase="sunset"]{--sky-center:#ffdfc5;--sky-edge:#d9a9b1;--art-filter:sepia(.17) saturate(1.16) brightness(.94)}
+html[data-phase="evening"]{--sky-center:#e7dcec;--sky-edge:#b0a8cc;--art-filter:brightness(.89) saturate(.83) hue-rotate(-9deg)}
+html[data-phase="late"]{--sky-center:#d4cce3;--sky-edge:#827aab;--art-filter:brightness(.72) saturate(.89) hue-rotate(-12deg)}
+html[data-phase="evening"] .scene-caption,html[data-phase="late"] .scene-caption{color:#48384b}
+html[data-phase="evening"] .scene-caption p,html[data-phase="late"] .scene-caption p{color:#54405b}
+html[data-phase="evening"] .flow,html[data-phase="late"] .flow{color:#4b3c5b}
+html[data-phase="evening"] .flow b,html[data-phase="late"] .flow b{color:#483a53}
+html[data-phase="evening"] footer,html[data-phase="late"] footer{color:#56466b}
+.ceiling-glow{pointer-events:none;position:absolute;inset:0;opacity:0;transition:opacity .7s;background:radial-gradient(ellipse at 38% 49%,#ffdb81aa 0%,#ffd57544 4%,transparent 12%),radial-gradient(ellipse at 68% 36%,#ffc55d90 0%,transparent 14%),radial-gradient(ellipse at 52% 65%,#ffda8460 0%,transparent 8%);mix-blend-mode:screen}
+html[data-phase="evening"] .ceiling-glow{opacity:.55}html[data-phase="late"] .ceiling-glow{opacity:.95}
+.time-control{display:flex;align-items:center;gap:9px;background:#f5e4c5;padding:8px 11px;min-height:44px;box-shadow:none;border:1.5px solid #d6b899;border-radius:14px;text-align:left}
+.time-icon{font-size:24px;line-height:1}.time-control b{font-size:14px;display:block;line-height:1.1}.time-control small{font-size:11px;display:block;color:#9b765c;margin-top:3px}
+.lang-switch{display:flex;gap:3px;align-items:center;background:#f7ead7;border:1px solid #d7bda1;border-radius:13px;padding:4px}
+.lang-switch button{background:transparent;border:0;box-shadow:none;border-radius:9px;padding:8px 9px;font-size:12px;white-space:nowrap}.lang-switch button.active{background:#edc1c4;color:#69473c}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.time-choice{text-align:left;background:var(--phase-card,#f9ebd2);box-shadow:0 2px 0 #c4a98e;min-height:85px;padding:12px 10px}.time-choice .time-card-icon{font-size:24px;display:block;margin-bottom:5px}.time-choice small{display:block;font-size:11px;color:#755b58;margin-top:4px}.time-choice.selected{outline:2px solid #94719f;outline-offset:0;border-color:#886a95}.auto-time{background:#dee8cf;padding:13px 16px;margin-bottom:14px;width:100%;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center}.auto-time small{display:block;font-size:11px;font-weight:400}.auto-time .auto-mark{font-size:20px;color:#688054}
+header{flex-wrap:wrap}.brand{flex-shrink:0}.stats{flex:1;min-width:0}.phase-decoration{position:absolute;z-index:1;pointer-events:none;top:13%;right:9%;font-size:36px;color:#c9a463;opacity:.75;transition:color .6s}.phase-decoration.night{color:#fff1c7;text-shadow:0 0 16px #fff6c4}.phase-decoration:empty{display:none}html[data-phase="late"] .sparkle{color:#fff4d2}html[data-phase="evening"] .sparkle{color:#f9e7af}
+html[lang="vi"] .tool{font-size:12px;min-width:76px}html[lang="vi"] .stat small{letter-spacing:0}html[lang="vi"] .brand small{letter-spacing:.04em}
+@media(max-width:1050px){header{gap:8px;padding:10px 15px}.stats{gap:7px}.time-control{padding:7px 9px}.stat{min-width:0}.lang-switch button{padding:6px 8px}}
+@media(max-width:760px){.stats{flex-wrap:wrap}.stats .stat{flex:1}.time-control{flex:1;min-width:100px}.lang-switch{flex:0}.time-grid{grid-template-columns:repeat(2,1fr)}.time-choice{min-height:75px}.phase-decoration{font-size:27px;top:12%;right:8%}html[lang="vi"] .tool{min-width:54px;font-size:10px}.scene-caption{margin-top:12px}}
+
+/* A playable scene: separate transparent sprites on a fixed illustrated set. */
+.actor-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.character{position:absolute;width:13.2%;aspect-ratio:1/1;left:50%;top:80%;transform:translate(-50%,-94%);background:none!important;box-shadow:none!important;border:0!important;border-radius:0;pointer-events:auto;padding:0;transition:left var(--walk-time,900ms) linear,top var(--walk-time,900ms) linear,opacity .3s;cursor:pointer;outline-offset:-10px;touch-action:manipulation}
+.character:hover .sprite-frame{filter:drop-shadow(0 2px 1px #9d775d55)}
+.character:active{transform:translate(-50%,-94%)}.character .sprite-frame{width:100%;height:100%;display:block;background-image:url('florist-characters.png');background-size:300% 100%;background-repeat:no-repeat;transform-origin:50% 95%;filter:var(--art-filter,none)}
+.character.owner .sprite-frame{background-position:0% center}.character.customer-a .sprite-frame{background-position:50% center}.character.customer-b .sprite-frame{background-position:100% center}
+.character.walking .sprite-frame{animation:littleStep .38s infinite ease-in-out}.character.idling .sprite-frame{animation:littleIdle 2.6s infinite ease-in-out}.character.waiting .sprite-frame{animation:littleIdle 1.5s infinite}
+.character.waiting{filter:drop-shadow(0 1px 2px #f4dc8d)}
+.character .char-bubble{position:absolute;top:-2px;left:50%;transform:translate(-50%,-88%);background:#fffaf0;color:#765545;border:1.5px solid #b18b6d;border-radius:12px 12px 12px 3px;padding:4px 7px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 2px 0 #c9a58b66;pointer-events:none}
+.character .char-bubble:empty{display:none}.character .char-bubble.sale{background:#deebc8;color:#587447;border-color:#9eb17d;font-size:14px}
+.character .char-bubble.no-sale{background:#fae0d9;color:#a06459}
+.character .char-bubble.ready{background:#fbdd99;border-color:#d1a55c;animation:glowing 1.25s infinite}
+.owner-mark{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);font-size:10px;color:#8b684f;background:#fff2d4d9;border-radius:8px;padding:1px 5px;white-space:nowrap;pointer-events:none}
+.walk-target{position:absolute;width:24px;height:13px;border:2px solid #bd9978;border-radius:50%;transform:translate(-50%,-50%);animation:targetPop .75s forwards;pointer-events:none;z-index:1}
+.hotspot{z-index:4}.ceiling-glow{z-index:3;pointer-events:none}.sparkle{z-index:1}
+.live-ribbon{position:absolute;bottom:1%;left:34%;z-index:5;display:flex;align-items:center;gap:7px;padding:7px 10px;background:#fffbefd9;border:1.5px solid #d1b79b;border-radius:14px;box-shadow:0 2px 0 #bd9d8133;font-size:12px;pointer-events:auto}
+.live-ribbon[hidden]{display:none}.live-ribbon .live-dot{height:10px;width:10px;border-radius:50%;background:#7ca369;box-shadow:0 0 0 3px #a6c89155;animation:glowing 1.5s infinite}.live-ribbon .live-count{font-weight:700;white-space:nowrap}.live-ribbon .live-speed{padding:4px 9px;border-radius:8px;font-size:12px;box-shadow:none;background:#f4dfb4}
+.live-metrics{position:absolute;right:3%;bottom:4%;z-index:5;display:flex;gap:7px;align-items:center;pointer-events:none}
+.live-metrics[hidden]{display:none}.metric-pill{background:#fffbefdf;border:1.5px solid #d2b99c;border-radius:13px;padding:6px 10px;font-size:11px;line-height:1.2;min-width:65px;text-align:center}.metric-pill b{display:block;font-size:17px;color:#6e6148}.metric-pill:nth-child(2){background:#e6efdcd9}
+.shop-live .scene img{mix-blend-mode:multiply}.shop-live .daybtn{background:#d6e5c6}.shop-live .daybtn:hover{background:#e0eccf}
+.live-guide{font-size:12px;color:#886b53}
+@keyframes littleStep{0%,100%{transform:translateY(0) rotate(-1.6deg) scaleY(.99)}50%{transform:translateY(-4px) rotate(1.9deg) scaleY(1.025)}}@keyframes littleIdle{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}@keyframes glowing{50%{opacity:.8}}@keyframes targetPop{0%{opacity:1;transform:translate(-50%,-50%) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.55)}}
+@media(max-width:760px){.character .char-bubble{font-size:9px;padding:3px 5px}.character .char-bubble.sale{font-size:11px}.owner-mark{font-size:8px}.live-ribbon{bottom:0;left:30%;font-size:10px;padding:5px 7px}.live-metrics{bottom:0;right:1%}.metric-pill{padding:4px 6px;min-width:50px;font-size:9px}.metric-pill b{font-size:13px}.live-ribbon .live-speed{font-size:10px;padding:3px 6px}.character{width:15%}}
+@media(prefers-reduced-motion:reduce){.character .sprite-frame,.live-ribbon .live-dot,.character .char-bubble.ready{animation:none!important}}
+
+html[data-phase="predawn"]{--art-filter:brightness(.70) saturate(.72) sepia(.05) hue-rotate(8deg)}html[data-phase="predawn"] .stage{background:radial-gradient(ellipse at 48% 45%,#e6d9e5,#b3b9d2)}.pet{width:7%;height:11%;cursor:pointer}.pet .sprite-frame{background-image:url('florist-pets.png');background-size:200% 100%}.pet.cat .sprite-frame{background-position:left center}.pet.dog .sprite-frame{background-position:right center}.pet.petted .sprite-frame{animation:petjump .48s ease-in-out 3}@keyframes petjump{50%{transform:translateY(-12%) scale(1.04)}}.shop-clock-sign{position:absolute;z-index:8;left:49%;top:12%;transform:translateX(-50%);display:grid;gap:3px;text-align:center;justify-items:center}.shop-clock-sign button{background:#f8e5d0;border:2px solid #9b705c;color:#7b5044;border-radius:9px;padding:5px 17px;font:bold 13px Georgia,serif;letter-spacing:.12em;box-shadow:0 3px #ab8267}.shop-clock-sign button[data-status=OPEN]{background:#dce7cc;color:#536743}.shop-clock-sign button[data-status=PREPARING]{background:#f6d6a2}.shop-clock-sign small{background:#fff4e4d9;padding:3px 8px;border-radius:10px;font-size:10px;color:#775c4a}.routine-card{text-align:center}.routine-clock{font:42px Georgia,serif;color:#875d54}.hour-fields{display:flex;gap:15px;justify-content:center;margin:15px auto}.hour-fields label{display:grid;gap:5px}.hour-fields input{background:#fff5ee;border:1px solid #b7927b;border-radius:10px;padding:9px;font:inherit;color:#775445}.hour-check{display:flex;justify-content:center;gap:6px;margin:15px}.seed-choices{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.seed-choices button,.flower-bed button,.stem-row button{border:1px solid #c29b85;border-radius:10px;background:#fff3e7;color:#725243;padding:7px 12px;font:inherit;cursor:pointer}.seed-choices button.picked{background:#e9d4dc;border-color:#a87c87}.flower-beds{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.flower-bed{display:grid;text-align:center;justify-items:center;gap:5px;background:#f4edda;border:1px solid #dcc4ab;border-radius:15px;padding:10px}.bed-art{font-size:38px;display:grid;place-items:center;width:65px;height:65px;background:#fff3e3;border-radius:50%;border-bottom:10px solid #b98266}.bouquet-layout{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:center}.bouquet-preview{background:#f7e9df;border-radius:20px;min-height:170px;display:grid;justify-items:center;align-content:center;padding:12px}.bouquet-blooms{font-size:32px;max-width:155px;line-height:1.05;text-align:center;z-index:1;letter-spacing:-7px}.bouquet-wrap{clip-path:polygon(0 0,100% 0,65% 100%,35% 100%);width:93px;height:67px;background:#e8acb9;display:grid;place-items:center;color:#975f66;font-size:24px;margin-top:-7px}.bouquet-wrap.cream{background:#ebd9ad}.bouquet-wrap.sage{background:#becfae}.stem-row{display:grid;grid-template-columns:1fr 35px 20px 35px;align-items:center;gap:5px;margin:5px 0}.stem-row button{padding:4px}.seed-choices button:disabled,.flower-bed button:disabled,.stem-row button:disabled{opacity:.45;cursor:default}.toolbar{overflow-x:auto;max-width:68vw}.tool{flex-shrink:0}@media(max-width:650px){.bouquet-layout{grid-template-columns:1fr}.shop-clock-sign{top:6%}.shop-clock-sign small{font-size:8px}.shop-clock-sign button{font-size:10px;padding:3px 10px}.toolbar{max-width:100%}.flower-bed{padding:6px}.seed-choices button{font-size:12px}}
+.character.pet{width:5.6%;height:10%;aspect-ratio:auto;transform:translate(-50%,-86%);transition:left var(--walk-time,900ms) linear,top var(--walk-time,900ms) linear;z-index:3}
+.pet-layer{mix-blend-mode:multiply;z-index:3}.character.pet.cat .sprite-frame,.character.pet.dog .sprite-frame{background-image:url('pet-poses.png');background-size:600% 200%;background-position:var(--pet-x,0%) var(--pet-y,0%);animation:none;filter:none;transform:none}.pet-layer .character:hover .sprite-frame{filter:none}
+.character.pet.cat.facing-left .sprite-frame,.character.pet.dog.facing-left .sprite-frame{transform:scaleX(-1)}
+.character.pet[data-pose=sleep] .sprite-frame{animation:petBreath 3s infinite ease-in-out}
+@keyframes petBreath{50%{scale:1 1.025}}
+.pet-care-card{display:grid;grid-template-columns:1fr 1.5fr;align-items:center;gap:14px;background:#f6eadf;border-radius:18px;padding:16px}
+.pet-portrait{width:min(100%,150px);aspect-ratio:1/1;background-image:url('pet-poses.png');background-size:600% 200%;background-position:0 0;margin:auto}
+.pet-portrait{mix-blend-mode:multiply}.pet-portrait.dog{background-position:0 100%}
+.pet-controls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pet-controls button{background:#fdf3e8;border:1px solid #bd9680;border-radius:12px;padding:9px;color:#795548;cursor:pointer}
+.shop-clock-sign{top:5%;gap:6px;max-width:40%}
+.shop-clock-sign #shopNameBoard{position:relative;max-width:100%;min-width:120px;white-space:normal;overflow-wrap:anywhere;font-size:clamp(12px,1.65vw,22px);font-weight:normal;text-transform:none;letter-spacing:.03em;color:#795143;background:#fff0d8;border:2px solid #ac795b;border-radius:7px;padding:7px 18px;box-shadow:0 3px 0 #8c5d4b77}
+.shop-clock-sign #shopNameBoard:before,.shop-clock-sign #shopNameBoard:after{content:'✧';font-size:.65em;color:#ad805c;position:absolute;top:50%;transform:translateY(-50%)}
+.shop-clock-sign #shopNameBoard:before{left:5px}.shop-clock-sign #shopNameBoard:after{right:5px}
+.rename-form{display:grid;gap:12px}.rename-form input{font:inherit;padding:13px;color:#775445;border:1px solid #b7927b;background:#fff7ed;border-radius:12px}
+#bouquetRack{position:absolute;inset:0;pointer-events:none;z-index:3}
+.rack-bouquet{position:absolute;width:3.4%;height:auto;object-fit:contain;transform:translate(-50%,-100%);filter:var(--art-filter,none)}
+.rack-bouquet[data-slot="0"]{left:17.6%;top:85.3%}.rack-bouquet[data-slot="1"]{left:21.4%;top:86.7%}.rack-bouquet[data-slot="2"]{left:25.4%;top:88.4%}.rack-bouquet[data-slot="3"]{left:16.7%;top:90%}.rack-bouquet[data-slot="4"]{left:20.6%;top:91.5%}.rack-bouquet[data-slot="5"]{left:24.9%;top:93.3%}
+#rackOpen{position:absolute;left:22.5%;top:80.6%;width:17%;height:15.5%;z-index:4;transform:translateX(-50%);border-radius:12px;background:transparent;border:0;box-shadow:none;color:transparent}#rackOpen:hover,#rackOpen:focus-visible{outline:2px dashed #b88765;outline-offset:2px;background:transparent}
+.collection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.collection-item{display:grid;justify-items:center;text-align:center;gap:5px;padding:9px;background:#f8ebdf;border:1px solid #e2c6b1;border-radius:15px}
+.collection-item canvas{width:min(100%,120px);height:auto}.collection-item small{color:#8a6656}.collection-grid>.notice{grid-column:1/-1}
+.bouquet-preview canvas{max-width:135px;width:100%;height:auto}
+@media(max-width:650px){.character.pet{width:6.4%;height:11%}.shop-clock-sign{top:8%;gap:3px}.shop-clock-sign #shopNameBoard{min-width:90px;padding:4px 13px}#rackOpen{font-size:9px;padding:3px 5px}.pet-care-card{grid-template-columns:1fr}.pet-portrait{width:100px}}
+.hotspot.hs-ledger{top:54.5%;left:15%;width:6.6%;height:12.4%;border:0;border-radius:10px;animation:none;box-shadow:none;background:transparent;color:transparent}.hotspot.hs-ledger:hover,.hotspot.hs-ledger:focus-visible{outline:2px dashed #b88765;outline-offset:2px}.hotspot.hs-ledger::after{color:#775445;bottom:100%;left:50%;transform:translateX(-50%)}
+.pet-layer .character.pet{pointer-events:none;cursor:default}.pet-layer .character.pet .char-bubble{font-size:10px;padding:2px 4px;opacity:.8}.scene-hit{position:absolute;z-index:4;background:#fff5dd;border:1.5px solid #ae8265;box-shadow:0 2px #ae826577;border-radius:50%;width:29px;height:29px;padding:0;color:#875c4b;font:18px Georgia,serif;cursor:pointer}.wrap-hit{left:34.5%;top:54%}.gift-hit{left:63.5%;top:32%}.scene-hit:hover,.scene-hit:focus-visible{background:#f6d7d4;outline:2px solid #a97b64}.wrap-choice-label{display:block;padding-top:4px;color:#8c6656}.gift-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.gift-item{display:grid;justify-items:center;gap:7px;padding:15px;background:#f8ecdd;border:1px solid #dfc1ab;border-radius:18px}.gift-art{font-size:43px}.gift-item button{padding:7px 12px;border:1px solid #c29b85;border-radius:10px;background:#fff3e7;color:#725243;font:inherit;cursor:pointer}.gift-item button:disabled{opacity:.45}@media(max-width:650px){.scene-hit{width:20px;height:20px;font-size:12px}.gift-grid{gap:6px}.gift-item{padding:7px}}.product-tabs{flex-wrap:wrap}#openDay{display:none!important}.ribbon{justify-content:center}.shop-settings{background:#f2ddd4;gap:7px;min-width:107px}.shop-settings .settings-gear{font-size:21px;color:#976f5b}.shop-settings #shopSign{font-size:12px;letter-spacing:.03em;display:block}.shop-settings #shopSign[data-status="OPEN"]{color:#56704c}.shop-settings #shopSign[data-status="PREPARING"]{color:#91682f}.shop-settings #routineStatus{display:block;font-size:10px;font-weight:normal;white-space:nowrap}.setup-form{display:grid;gap:14px;max-width:530px;margin:auto}.setup-form label{display:grid;gap:6px;font-weight:700;font-size:14px}.setup-form input:not([type=checkbox]){width:100%;min-width:0;color:#775445;box-sizing:border-box;border:1.5px solid #c3a28c;padding:12px;border-radius:11px;background:#fffaf1;font:inherit}.setup-hours{display:grid;grid-template-columns:1fr 1fr;gap:12px}.setup-lang{display:flex;justify-content:flex-end;gap:6px}.setup-lang button{font-size:12px;padding:5px 9px;border:1px solid #d9bca9;box-shadow:none;border-radius:10px;background:#fff4e9}.setup-lang button.picked{background:#e8d3d8;border-color:#b48188}.setup-clock-options{padding-top:12px;border-top:1px dashed #d5bca5;text-align:center}.setup-clock-options>.actions{flex-wrap:wrap;margin-top:8px}.setup-clock-options>small{font-weight:bold;font-size:13px}.shop-clock-sign{top:5%;gap:0}@media(max-width:760px){.shop-settings{min-width:100px}.setup-form{gap:10px}.setup-hours{gap:8px}.setup-form input:not([type=checkbox]){padding:9px}}.owner-mark{max-width:115px;overflow:hidden;text-overflow:ellipsis}
+
+/* Frame-based character walking and visible shopping props. */
+.character:not(.pet) .sprite-frame{background-image:url('people-walk.png');background-size:300% 300%;background-position:0% var(--person-y,0%);transform:scaleX(var(--face,1));animation:none}
+.character.owner{--person-y:0%}.character.customer-a{--person-y:50%}.character.customer-b{--person-y:100%}
+.character:not(.pet).facing-left{--face:-1}
+.character:not(.pet).walking .sprite-frame{animation:walkFrames .48s steps(1,end) infinite}
+@keyframes walkFrames{0%,100%{background-position-x:50%}25%,75%{background-position-x:0%}50%{background-position-x:100%}}
+.character:not(.pet).idling .sprite-frame,.character:not(.pet).waiting .sprite-frame{animation:none}
+.character .carry-item{position:absolute;left:56%;top:54%;width:37%;height:34%;background-image:url('shopping-props.png');background-repeat:no-repeat;background-size:300% 100%;pointer-events:none;display:none;filter:drop-shadow(0 1px 1px #6c47394d)}
+.character.facing-left .carry-item{left:7%;transform:scaleX(-1)}
+.character[data-carry=empty] .carry-item{display:block;background-position:0% 50%}
+.character[data-carry=flowers] .carry-item{display:block;background-position:50% 50%}
+.character[data-carry=wrapped] .carry-item{display:block;background-position:100% 50%;width:43%;height:39%;top:48%}
+.pet-layer{mix-blend-mode:normal}
+.character.pet{width:7.2%;height:12.5%;opacity:1}
+.character.pet.cat .sprite-frame,.character.pet.dog .sprite-frame{background-image:url('pets-crisp.png');filter:none}
+@media(max-width:650px){.character.pet{width:8%;height:13.5%}}
+@media(prefers-reduced-motion:reduce){.character:not(.pet).walking .sprite-frame{animation:none;background-position-x:50%}}
+
+/* Preserve the same head, torso and hand grip throughout a walking cycle.
+   Only the lower leg layer cycles through the atlas. */
+.character:not(.pet){--body-sheet:url('idle-walk.png');--leg-cut:82%;--person-size:307.56%;--person-y:0%}
+.character.customer-a{--person-y:47.00%;--leg-cut:81%}.character.customer-b{--person-size:286.59%;--person-y:97.44%;--leg-cut:85%}
+.character:not(.pet)[data-carry=empty]{--body-sheet:url('basket-empty.png')}
+.character:not(.pet)[data-carry=flowers]{--body-sheet:url('basket-full.png')}
+.character:not(.pet)[data-carry=wrapped]{--body-sheet:url('paper-bag.png');--leg-cut:87%}
+.character:not(.pet) .sprite-frame{position:relative;background-image:none!important;animation:none!important}
+.character:not(.pet) .sprite-frame::before,.character:not(.pet) .sprite-frame::after{content:"";position:absolute;inset:0;background-image:var(--body-sheet);background-size:300% var(--person-size);background-position:0% var(--person-y,0%);background-repeat:no-repeat}
+.character:not(.pet) .sprite-frame::before{clip-path:inset(0 0 calc(100% - var(--leg-cut)) 0)}
+.character:not(.pet) .sprite-frame::after{clip-path:inset(var(--leg-cut) 0 0 0)}
+.character:not(.pet).walking .sprite-frame::after{animation:walkFrames .92s steps(1,end) infinite}
+.character:not(.pet) .carry-item{display:none!important}
+@media(prefers-reduced-motion:reduce){.character:not(.pet).walking .sprite-frame::after{animation:none}}
+.actor-layer .character.pet{pointer-events:none;cursor:default}
+.actor-layer .character.pet .char-bubble{font-size:10px;padding:2px 4px;opacity:.8}
+.actor-layer .character.pet[data-pose=sleep] .sprite-frame{animation:petBreath 3s infinite ease-in-out}
+.gift-workshop-art{width:100%;aspect-ratio:2.4;object-fit:cover;object-position:50% 55%;border:1px solid #d2ae94;border-radius:18px;margin-bottom:14px}
+.gift-stations{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gift-station{border:1px solid #d6baaa;background:#fff8ed;border-radius:17px;padding:13px;display:grid;gap:8px}
+.gift-station h3{margin:0;color:#805e50;font-size:18px}
+.gift-station label{font-size:13px;font-weight:bold;display:grid;gap:4px;color:#8a6958}
+.gift-station select{width:100%;border:1px solid #d6b9a5;border-radius:9px;background:#fffdf7;color:#765748;padding:8px;font:inherit}
+.gift-station button{border-radius:12px;border:1px solid #bf997d;background:#ead4bd;color:#735343;font:inherit;font-weight:bold;padding:10px;cursor:pointer}
+.gift-station button:disabled{opacity:.5;cursor:default}
+.craft-preview{height:95px;display:flex;align-items:center;justify-content:center;background:#f4eadc;border-radius:12px}
+.candle-preview{width:62px;height:69px;background:var(--jar,#e5c0cf);border-radius:7px 7px 13px 13px;border:2px solid #a77c66;position:relative;box-shadow:inset 4px 0 0 #ffffff44,2px 3px 0 #b79a8044;display:grid;place-items:center;color:#85634e;font-size:22px}
+.candle-preview:before{content:"";position:absolute;width:58px;height:12px;border-radius:50%;background:#fff8dc;border:2px solid #a77c66;top:-5px;left:0}
+.candle-preview:after{content:"";position:absolute;background:#896653;width:3px;height:9px;top:-9px;left:28px;border-radius:2px}
+.card-preview{width:85px;height:68px;background:var(--paper,#efcbd0);border:2px solid #b38b73;border-radius:4px;box-shadow:4px 4px 0 #d1b197;display:flex;align-items:center;justify-content:center;font-size:31px;color:#886855;transform:rotate(-7deg)}
+.gift-job{border-radius:12px;background:#e8eedb;padding:10px;margin:10px 0;display:grid;gap:6px;color:#557048;font-weight:bold}
+.gift-job progress{width:100%;accent-color:#91aa7c;height:12px}
+.gift-recent{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.gift-recent span{background:#f2e4d5;border:1px solid #dcc2ab;border-radius:10px;padding:6px 9px;font-size:12px}
+@media(max-width:500px){.gift-stations{grid-template-columns:1fr}.gift-workshop-art{aspect-ratio:1.8}}
+
+@property --sky-top{syntax:"<color>";inherits:true;initial-value:#acd6ea}
+@property --sky-mid{syntax:"<color>";inherits:true;initial-value:#d9e9e6}
+@property --sky-horizon{syntax:"<color>";inherits:true;initial-value:#f5e8c4}
+@property --ground-tail{syntax:"<color>";inherits:true;initial-value:#b4c692}
+html{transition:--sky-top 1.8s ease,--sky-mid 1.8s ease,--sky-horizon 1.8s ease,--ground-tail 1.8s ease}
+/* One shared, live landscape: the same world is visible around the building and through its windows. */
+.stage{background:linear-gradient(180deg,var(--sky-top,#c9e4ed) 0%,var(--sky-horizon,#f7edc7) 42%,var(--ground-tail,#b7c897) 91%);}
+.scene-wrap{isolation:isolate;min-height:0;padding:clamp(44px,5vw,74px) 0 20px;overflow:hidden}
+.scene{width:min(88%,1120px);position:relative;z-index:1;aspect-ratio:1670/942}
+.scene>img#shopSource{mix-blend-mode:normal}
+.scene>img#shopSource.scenery-ready{opacity:0}
+.shop-scenery{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;filter:var(--interior-light,var(--art-filter,none));transition:filter 1.8s ease;pointer-events:none}
+.shop-scenery.ready{display:block}
+.outdoor-world{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:var(--sky-horizon,#f6e9c7)}
+.outdoor-sky{position:absolute;inset:0;background:linear-gradient(180deg,var(--sky-top,#b4dbe9),var(--sky-mid,#dce9e6) 32%,var(--sky-horizon,#f7e9c8) 55%,var(--ground-tail,#acbf84) 100%);transition:background 1.8s ease}
+.meadow{position:absolute;inset:0;background:url('lunar-meadow.png') center bottom / 100% 100% no-repeat;filter:var(--meadow-light,none);transition:filter 1.8s ease}
+.sky-clouds{position:absolute;inset:-8% -10% 35%;opacity:var(--cloud-o,.5);background:radial-gradient(ellipse 13% 7% at 20% 32%,#fff9eaad 35%,transparent 98%),radial-gradient(ellipse 9% 5% at 32% 34%,#fffdf2a0 30%,transparent 98%),radial-gradient(ellipse 15% 6% at 73% 37%,#fff9ed94 25%,transparent 99%),radial-gradient(ellipse 11% 5% at 87% 24%,#fff8eaa3 35%,transparent 99%);animation:cloudDrift 85s ease-in-out infinite alternate;filter:blur(4px);transition:opacity 1.5s}
+@keyframes cloudDrift{to{transform:translateX(7%)}}
+.sun-light,.moon-light{position:absolute;left:var(--sun-x,82%);top:var(--sun-y,14%);width:clamp(54px,9vw,112px);aspect-ratio:1;transform:translate(-50%,-50%);opacity:var(--sun-o,0);transition:opacity 1.8s,top 2s,left 2s;z-index:1}
+.sun-light>div,.moon-light>div{position:absolute;inset:0;background-image:url('sky-bodies.png');background-size:200% 100%;background-position:0 50%;background-repeat:no-repeat}
+.sun-light:before,.moon-light:before{content:"";position:absolute;inset:-85%;border-radius:50%;background:radial-gradient(circle,#ffe3a277 0%,#ffe2ae33 34%,transparent 68%)}
+.moon-light{left:var(--moon-x,84%);top:var(--moon-y,17%);width:clamp(50px,8.2vw,103px);opacity:var(--moon-o,0)}
+.moon-light>div{background-position:100% 50%}
+.moon-light:before{background:radial-gradient(circle,#dfe5f669 0%,#b7c6e62b 33%,transparent 68%)}
+.night-stars{position:absolute;inset:0;opacity:var(--star-o,0);transition:opacity 1.8s;background-image:radial-gradient(circle at 8% 14%,#fff5d9 0 1.1px,transparent 2.5px),radial-gradient(circle at 17% 7%,#fff5dd 0 1.5px,transparent 3px),radial-gradient(circle at 27% 18%,#f5e8c9 0 1px,transparent 2px),radial-gradient(circle at 35% 10%,#fff5e1 0 1.2px,transparent 2px),radial-gradient(circle at 47% 5%,#fff5df 0 1px,transparent 2px),radial-gradient(circle at 60% 13%,#fff4d0 0 1.3px,transparent 3px),radial-gradient(circle at 73% 7%,#fff7e6 0 1px,transparent 2px),radial-gradient(circle at 90% 14%,#fff0d5 0 1.7px,transparent 3px),radial-gradient(circle at 96% 25%,#fff0dc 0 1px,transparent 2px),radial-gradient(circle at 16% 29%,#fff6d5 0 1.1px,transparent 2px),radial-gradient(circle at 79% 29%,#f1e3ff 0 1px,transparent 2px);animation:starBreath 6s ease-in-out infinite alternate}
+@keyframes starBreath{to{filter:brightness(.74)}}
+.meadow{z-index:2}
+.phase-decoration,.scene .sparkle{display:none!important}
+.scene-caption{z-index:3;text-shadow:0 1px 6px #fff7e5c0}.hint{z-index:3}.scene-caption p{color:#745947}
+html[data-phase="morning"]{--sky-top:#acd6ea;--sky-mid:#d9e9e6;--sky-horizon:#f5e8c4;--ground-tail:#b4c692;--sun-o:1;--sun-x:68%;--sun-y:16%;--meadow-light:brightness(1.035) saturate(.94);--interior-light:brightness(1.02) saturate(.95)}
+html[data-phase="noon"]{--sky-top:#91cee9;--sky-mid:#c9e7ee;--sky-horizon:#fff4ce;--ground-tail:#b6c98b;--sun-o:1;--sun-x:61%;--sun-y:8%;--meadow-light:brightness(1.08) saturate(1.04);--interior-light:brightness(1.05) saturate(.92)}
+html[data-phase="afternoon"]{--sky-top:#a7d0df;--sky-mid:#efd8bf;--sky-horizon:#f7d49b;--ground-tail:#adb87d;--sun-o:.97;--sun-x:70%;--sun-y:19%;--meadow-light:sepia(.13) brightness(.98) saturate(1.02);--interior-light:sepia(.08) brightness(.99)}
+html[data-phase="dawn"]{--sky-top:#a2a5ce;--sky-mid:#f1bac1;--sky-horizon:#ffd6a2;--ground-tail:#b1bb89;--sun-o:1;--sun-x:30%;--sun-y:23%;--meadow-light:sepia(.22) brightness(.94) saturate(.85);--interior-light:sepia(.07) brightness(.96)}
+html[data-phase="sunset"]{--sky-top:#ac89b6;--sky-mid:#e7a4ad;--sky-horizon:#ffd0a0;--ground-tail:#9fa672;--sun-o:1;--sun-x:73%;--sun-y:26%;--meadow-light:sepia(.26) brightness(.86) saturate(.92);--interior-light:sepia(.13) brightness(.97) saturate(1.04)}
+html[data-phase="evening"]{--sky-top:#35446b;--sky-mid:#656895;--sky-horizon:#ae91ab;--ground-tail:#626d70;--moon-o:1;--moon-x:69%;--moon-y:15%;--star-o:.75;--cloud-o:.16;--meadow-light:brightness(.65) saturate(.68) hue-rotate(17deg);--interior-light:brightness(.89) saturate(.88) sepia(.08)}
+html[data-phase="late"]{--sky-top:#1c2948;--sky-mid:#34456f;--sky-horizon:#647293;--ground-tail:#43566a;--moon-o:1;--moon-x:66%;--moon-y:9%;--star-o:1;--cloud-o:.09;--meadow-light:brightness(.44) saturate(.62) hue-rotate(32deg);--interior-light:brightness(.79) saturate(.91) sepia(.09)}
+html[data-phase="predawn"]{--sky-top:#303e6b;--sky-mid:#787ba8;--sky-horizon:#e0b7ba;--ground-tail:#6e817b;--moon-o:.72;--moon-x:30%;--moon-y:11%;--star-o:.45;--cloud-o:.22;--meadow-light:brightness(.64) saturate(.61) hue-rotate(10deg);--interior-light:brightness(.81) saturate(.8)}
+html[data-phase="evening"] .scene-caption,html[data-phase="late"] .scene-caption,html[data-phase="predawn"] .scene-caption{color:#fff0db;text-shadow:0 2px 8px #17213d}
+html[data-phase="evening"] .scene-caption p,html[data-phase="late"] .scene-caption p,html[data-phase="predawn"] .scene-caption p{color:#f5e4d9}
+html[data-phase="evening"] .ribbon,html[data-phase="late"] .ribbon,html[data-phase="predawn"] .ribbon{color:#fceddf}
+html[data-phase="evening"] footer,html[data-phase="late"] footer,html[data-phase="predawn"] footer{color:#e9d9ce}
+@media(max-width:760px){.scene{width:96%}.scene-wrap{padding:42px 0 17px}.sun-light,.moon-light{width:58px}.scene-caption{max-width:175px}}
+/* Seasons and weather are independent of the shop clock and business simulation. */
+.scene-caption{padding:8px 10px;border-radius:15px;background:#fff9e7d9;box-shadow:0 2px 7px #5c422915;text-shadow:none;left:16px;top:12px}.scene-caption .daylabel{margin:0}.scene-caption p{margin:4px 0;color:#795e4b!important;font-size:13px}.scene-caption h2{color:#705044!important;text-shadow:none}.climate-control{display:flex;align-items:center;gap:9px;font-size:13px;background:#fff9e9f5;border:1.5px solid #b99575;border-radius:15px;box-shadow:0 3px 0 #d6b694;color:#654b3c;padding:7px 11px;text-align:left;text-shadow:none;margin-top:9px;max-width:100%;line-height:1.25}
+.climate-control b{display:block;font-size:14px}.climate-control small{display:block;font-size:11px;color:#8b6c56}.climate-control .climate-icon{font-size:23px;line-height:1}.climate-control:hover{background:#fff1db}
+.climate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:9px 0 16px}
+.climate-choice{padding:12px 9px;background:var(--climate-card,#f8ead4);min-height:78px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;text-align:center}
+.climate-choice.selected{outline:3px solid #967e72;outline-offset:-3px}.climate-choice span{font-size:25px}.climate-section h3{font-family:Georgia,serif;color:#705244;font-size:20px;margin:16px 0 7px}
+.climate-auto{width:100%;background:#dce9ce;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:10px 14px;font-size:14px}.climate-auto small{display:block;font-weight:400;margin-top:3px;font-size:12px}
+.climate-note{font-size:13px;color:#8d715d;margin:12px 0}
+.meadow{background-image:var(--season-art,url('lunar-meadow.png'));filter:var(--meadow-light,none) var(--season-filter,brightness(1)) var(--weather-filter,brightness(1));}
+html[data-season="spring"]{--season-art:url('lunar-meadow.png')}
+html[data-season="summer"]{--season-art:url('meadow-summer.png');--season-filter:saturate(1.04)}
+html[data-season="autumn"]{--season-art:url('meadow-autumn.png')}
+html[data-season="winter"]{--season-art:url('meadow-winter.png');--season-filter:saturate(.86)}
+html[data-season="winter"]:is([data-phase="dawn"],[data-phase="morning"],[data-phase="noon"],[data-phase="afternoon"],[data-phase="sunset"]){--ground-tail:#d8dbe0}
+html[data-season="autumn"]:is([data-phase="dawn"],[data-phase="morning"],[data-phase="noon"],[data-phase="afternoon"],[data-phase="sunset"]){--ground-tail:#c8b17c}
+.weather-wash{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity 1.6s ease;pointer-events:none;background:linear-gradient(#65798f99,#8b9da132 58%,#58758912)}
+.weather-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.rain-puddles{position:absolute;inset:0;z-index:3;opacity:0;transition:opacity 2s ease;background:radial-gradient(ellipse 3.8% 1.1% at 12% 78%,#9cb9c48c 40%,#a6b9bd55 68%,transparent 80%),radial-gradient(ellipse 4.2% 1.3% at 92% 84%,#95b3c48c 30%,#aebfcb60 70%,transparent 81%),radial-gradient(ellipse 2.6% 1% at 17% 93%,#9cb9c480 40%,transparent 80%),radial-gradient(ellipse 4.7% 1.3% at 82% 95%,#9cb9c480 40%,transparent 80%)}
+html[data-weather="rain"]{--weather-filter:brightness(.82) saturate(.72);--cloud-o:.9}
+html[data-weather="rain"] .weather-wash{opacity:.88;background:linear-gradient(#647586b0 0%,#8294a078 55%,#61788921 100%)}
+html[data-weather="rain"] .rain-puddles{opacity:1}
+html[data-weather="rain"] .sun-light,html[data-weather="rain"] .moon-light,html[data-weather="rain"] .night-stars{opacity:0}
+html[data-weather="rain"] .sky-clouds{background:radial-gradient(ellipse 64% 24% at 27% 18%,#8496a6b0,transparent 90%),radial-gradient(ellipse 58% 22% at 90% 30%,#7f92aab8,transparent 90%);filter:blur(9px)}
+html[data-weather="snow"]{--weather-filter:brightness(.97) saturate(.79);--cloud-o:.8}
+html[data-weather="snow"] .weather-wash{opacity:.3}
+html[data-weather="snow"] .sun-light,html[data-weather="snow"] .moon-light{opacity:.2}
+html[data-weather="hot"]:is([data-phase="morning"],[data-phase="noon"],[data-phase="afternoon"]){--weather-filter:sepia(.1) brightness(1.045) saturate(1.12);--cloud-o:.12;--sky-top:#92c9ed;--sky-mid:#f5e6ba;--sky-horizon:#ffe2a0}
+html[data-weather="hot"]:is([data-phase="morning"],[data-phase="noon"],[data-phase="afternoon"]) .weather-wash{opacity:.33;background:radial-gradient(ellipse at 65% 6%,#ffd7788e,transparent 70%)}
+html[data-weather="hot"]:is([data-phase="morning"],[data-phase="noon"],[data-phase="afternoon"]) .sun-light{width:clamp(70px,11vw,144px)}
+html[data-weather="hot"]:is([data-phase="morning"],[data-phase="noon"],[data-phase="afternoon"]) .sun-light:before{inset:-140%;background:radial-gradient(circle,#ffda7599 0%,#ffdf926b 30%,transparent 66%)}
+
+.scene .live-metrics{top:5%;bottom:auto;right:0}
+/* Seasonal and weather lighting: the sheltered shop stays warm while outdoor decor follows the climate. */
+html[data-season="spring"]{--season-art:url('meadow-haitang.png')}
+html[data-season="winter"]{--season-shop-light:sepia(.045) saturate(.96)}
+html[data-season="autumn"]{--season-shop-light:sepia(.055) saturate(1.015)}
+html[data-weather="rain"]{--weather-shop-light:brightness(.96) saturate(.93);--weather-decor-light:brightness(.78) saturate(.75)}
+html[data-weather="snow"]{--weather-decor-light:brightness(.94) saturate(.8)}
+html[data-weather="hot"]:is([data-phase="morning"],[data-phase="noon"],[data-phase="afternoon"]){--weather-shop-light:sepia(.04) brightness(1.02);--weather-decor-light:brightness(1.025)}
+.shop-scenery{filter:var(--interior-light,var(--art-filter,none)) var(--season-shop-light,brightness(1)) var(--weather-shop-light,brightness(1))}
+
+@media(max-width:760px){.climate-control{padding:6px 8px;font-size:12px;margin:6px 0}.climate-control b{font-size:12px}.climate-control small{font-size:10px}.climate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.scene .live-metrics{top:5%;right:1%;bottom:auto}}
+
+/* Seasonal furnishing sprites, anchored in the game world instead of the UI. */
+.pet-comfort,.rain-stand,.rain-towels{position:absolute;pointer-events:none;z-index:1;background-repeat:no-repeat;background-size:200% 200%;filter:var(--interior-light,none) var(--weather-shop-light,brightness(1));transition:filter 1.6s ease}
+
+
+.pet-comfort,.rain-stand,.rain-towels{background-image:url('seasonal-pet-props.png');opacity:0;transition:opacity .7s ease,filter 1.6s ease}
+.pet-comfort{left:52.2%;top:49.3%;width:12.6%;height:13.9%;background-position:0 0}
+html[data-season="winter"] .pet-comfort,html[data-weather="snow"] .pet-comfort{opacity:1}
+html[data-season="summer"] .pet-comfort,html[data-weather="hot"] .pet-comfort{opacity:1;background-position:100% 0;top:53.1%;left:52.9%;width:12.1%;height:13.5%}
+.rain-stand{left:61.5%;top:76%;width:9.2%;height:15.3%;background-position:0 100%}
+.rain-towels{left:63%;top:49%;width:7.6%;height:10.1%;background-position:100% 100%}
+html[data-weather="rain"] :is(.rain-stand,.rain-towels){opacity:1}
+html[data-weather="rain"] .pet-comfort{opacity:0}
+html[data-season="winter"][data-weather="rain"] .pet-comfort{opacity:1;background-position:0 0}
+.warm-shop-light{position:absolute;left:21%;top:42%;width:15%;height:22%;background:radial-gradient(ellipse at center,#ffeab56c,transparent 70%);pointer-events:none;z-index:1;opacity:0;transition:opacity 2s ease}
+html[data-season="winter"] .warm-shop-light,html[data-weather="rain"] .warm-shop-light,html[data-weather="snow"] .warm-shop-light,html:is([data-phase="evening"],[data-phase="late"],[data-phase="predawn"]) .warm-shop-light{opacity:.68}
+.snow-roof{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity 1s;filter:drop-shadow(0 2px 1px #906f6640)}
+.snow-roof:before,.snow-roof:after{content:"";position:absolute;inset:0;background:linear-gradient(170deg,#fff9ed,#f9f8f3 44%,#ccdce2 100%);}
+.snow-roof:before{clip-path:polygon(5.9% 30.0%,9% 28%,15% 24.2%,21% 20.6%,27% 17%,33% 13.3%,39% 9.6%,45% 5.9%,50% 2.7%,53.7% .2%,54.2% 2.5%,50.8% 4.8%,47.2% 7%,44.7% 7.9%,42.2% 10%,39.3% 10.9%,36% 13.5%,32.9% 14.7%,29.1% 17.7%,25.6% 18.8%,22.3% 21.7%,18.9% 22.8%,15.4% 25.5%,12% 26.9%,8.6% 29.5%,5.9% 31.2%)}
+.snow-roof:after{clip-path:polygon(53.7% .2%,57.2% 2.3%,61% 5.1%,66% 8.9%,72% 13.1%,78% 17.5%,84% 21.9%,90% 26.5%,92.5% 29.4%,92.4% 30.7%,89.8% 29.1%,86.4% 26.3%,83.2% 24.6%,80.1% 21.9%,77.1% 20.1%,74.1% 17.3%,71.2% 16.1%,68% 13.2%,65% 11.7%,61.9% 8.8%,58.9% 7.2%,55.1% 4.5%,53.7% 2.5%)}
+html[data-season="winter"] .snow-roof,html[data-weather="snow"] .snow-roof{opacity:1}
+html[data-season="spring"] .character.pet:is(.cat,.dog) .sprite-frame{background-image:url('pets-spring.png')}
+html[data-season="summer"] .character.pet:is(.cat,.dog) .sprite-frame{background-image:url('pets-summer.png')}
+html[data-season="autumn"] .character.pet:is(.cat,.dog) .sprite-frame{background-image:url('pets-autumn.png')}
+html[data-season="winter"] .character.pet:is(.cat,.dog) .sprite-frame{background-image:url('pets-winter.png')}
+html[data-weather="hot"] .character.pet:is(.cat,.dog) .sprite-frame{background-image:url('pets-summer.png')}
+html[data-weather="snow"] .character.pet:is(.cat,.dog) .sprite-frame{background-image:url('pets-winter.png')}
+
+</style></head>
+<body>
+<header><div class="brand"><div class="moon" aria-hidden="true">☾</div><div><h1 data-no-translate>YENELUNE</h1><small>FLOWER SHOP</small></div></div><div class="stats"><div class="stat"><span class="symbol">✦</span><div><small>Coins</small><b id="coins">2,500</b></div></div><div class="stat"><span class="symbol">♡</span><div><small>Happiness</small><b id="happy">85%</b></div></div><div class="stat"><span class="symbol" id="phase">☀</span><div><small>Day</small><b id="day">01</b></div></div><button id="shopSettings" class="time-control shop-settings" data-open="setup" aria-label="Shop settings"><span class="settings-gear">⚙</span><span><b id="shopSign" data-status="CLOSED">CLOSED</b><small id="routineStatus">Set your shop hours</small></span></button><button class="time-control" data-open="time" aria-label="Change time of day"><span id="timeIcon" class="time-icon">☀</span><span><b id="timeName">Morning</b><small id="timeClock">08:30</small></span></button><div class="lang-switch" aria-label="Select language"><button data-lang="en" class="active" aria-label="English" title="English" aria-pressed="true">EN</button><button data-lang="vi" aria-label="Tiếng Việt" title="Tiếng Việt" aria-pressed="false">VI</button></div><button class="reset" id="reset" aria-label="Reset demo" title="Reset demo">↺</button></div></header>
+<main class="stage"><div class="scene-caption"><h2 class="daylabel">A little shop<br>under the moon.</h2><p id="greeting">Good morning, shopkeeper!</p><button id="climateOpen" class="climate-control" data-open="climate" aria-label="Seasons and weather"><span class="climate-icon">✿</span><span><b id="climateSeason"></b><small id="climateWeather"></small></span><span aria-hidden="true">⋯</span></button></div><div class="hint" id="hint"><strong>Today's little goal</strong>Click the floor to move your shopkeeper. Open the shop when ready.</div>
+<div class="scene-wrap"><div class="outdoor-world" aria-hidden="true"><div class="outdoor-sky"></div><div class="night-stars"></div><div class="sky-clouds"></div><div class="sun-light"><div></div></div><div class="moon-light"><div></div></div><div class="meadow"></div><div class="weather-wash"></div><div class="rain-puddles"></div><canvas id="weatherCanvas" class="weather-canvas"></canvas></div><span class="phase-decoration" id="phaseDecor" aria-hidden="true"></span><div class="scene"><img id="shopSource" src="florist-front-rack.png" alt="A hand-drawn pastel florist boutique with warm wooden shelves, arch windows and a little crescent moon ornament"><canvas id="shopScenery" class="shop-scenery" aria-hidden="true"></canvas><div class="snow-roof" aria-hidden="true"></div><div class="pet-comfort" aria-hidden="true"></div><div class="rain-stand" aria-hidden="true"></div><div class="rain-towels" aria-hidden="true"></div><div class="warm-shop-light" aria-hidden="true"></div><div class="actor-layer" id="actorLayer"></div><div class="actor-layer pet-layer" id="petLayer"></div><div id="bouquetRack" aria-hidden="true"></div><button class="scene-hit wrap-hit" data-open="florist" aria-label="Flower Studio" title="Flower Studio">✿</button><button class="scene-hit gift-hit" data-open="gifts" aria-label="Gift Studio" title="Gift Studio">♡</button><button id="rackOpen" data-open="rack" title="Custom bouquet display">✿</button><div class="shop-clock-sign"><button id="shopNameBoard" data-open="setup" title="Shop settings" data-no-translate>YENELUNE</button></div><span class="ceiling-glow" aria-hidden="true"></span><span class="sparkle sp1">✧</span><span class="sparkle sp2">✦</span><span class="sparkle sp3">✧</span><button class="hotspot hs-product" data-label="Price products" data-open="products" aria-label="Price products">✿</button><button class="hotspot hs-stock" data-label="Restock" data-open="stock" aria-label="Restock">▣</button><button class="hotspot hs-ledger" data-label="Business ledger" data-open="ledger" aria-label="Business ledger">▤</button><div class="live-ribbon" id="liveRibbon" hidden><span class="live-dot"></span><span id="liveCount" class="live-count">0 / 12 customers</span><button class="live-speed" id="liveSpeed" title="Speed">×1</button></div><div class="live-metrics" id="liveMetrics" hidden><span class="metric-pill">Today’s revenue<b id="liveRevenue">0</b></span><span class="metric-pill">Items sold<b id="liveSold">0</b></span></div></div></div>
+<div class="ribbon"><div class="flow"><b id="stockTotal">18 items</b><span>Ready for customers</span></div><nav class="toolbar" aria-label="Shop controls"><button class="tool" data-open="products"><span class="ico">✿</span>Products</button><button class="tool" data-open="stock"><span class="ico">▣</span>Stock</button><button class="tool" data-open="marketing"><span class="ico">♥</span>Marketing</button><button class="tool" data-open="ledger"><span class="ico">▤</span>Ledger</button><button class="tool" data-open="case"><span class="ico">✧</span>Challenge</button><button class="tool" data-open="florist"><span class="ico">✿</span>Flower Studio</button><button class="tool" data-open="gifts"><span class="ico">♡</span>Gift Studio</button><button class="tool garden-tool" data-open="garden"><span class="ico">❀</span>Garden<span id="gardenBadge" class="garden-live"></span></button></nav><button class="daybtn" id="openDay">Open the shop<small>Play one business day</small></button></div><footer>Playtest 02 · Local save · All values are fictional game coins</footer></main>
+<div class="overlay" id="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><div class="panel-head"><div><h2 id="panelTitle"></h2><p id="panelSub"></p></div><button class="close" id="close" aria-label="Close">×</button></div><div id="panelContent"></div></section></div><div class="statusmsg" role="status" id="toast" hidden></div>
+<script>
+const giftProducts=()=>[{name:'Scented Candle',icon:'🕯️',cost:30,price:55,stock:5,base:2,ideal:55},{name:'Greeting Card',icon:'💌',cost:8,price:18,stock:8,base:2,ideal:18}];
+const defaults=()=>({day:1,coins:2500,happy:85,boost:false,caseDone:false,last:null,history:[],products:[{name:'Petal Bouquet',icon:'💐',cost:65,price:110,stock:6,base:5,ideal:110},{name:'Potted Peony',icon:'🪴',cost:42,price:75,stock:6,base:4,ideal:75},{name:'Flower Basket',icon:'🌷',cost:80,price:135,stock:6,base:3,ideal:135},...giftProducts()]});
+let state=defaults();try{const old=JSON.parse(localStorage.getItem('lunar-demo-v1'));if(old&&[3,5].includes(old.products?.length)&&Number.isFinite(old.coins)){state=old;if(state.products.length===3)state.products.push(...giftProducts());if(state.live?.rows?.length===3)state.live.rows.push(...state.products.slice(3).map(p=>({name:p.name,icon:p.icon,qty:0,revenue:0})));}}catch(e){}
+const $=s=>document.querySelector(s),fmt=n=>Math.round(n).toLocaleString('en-US');let active='products',selected=0,timer;
+function save(){try{localStorage.setItem('lunar-demo-v1',JSON.stringify(state))}catch(e){}}
+function sync(){ $('#coins').textContent=fmt(state.coins);$('#happy').textContent=state.happy+'%';$('#day').textContent=String(state.day).padStart(2,'0');$('#stockTotal').textContent=state.products.reduce((s,p)=>s+p.stock,0)+' items';$('#phase').textContent=state.day%7===0?'☾':'☀';$('#greeting').textContent=state.day===1?'Good morning, shopkeeper!':'A fresh morning, day '+state.day+'.';$('#hint').innerHTML=state.last?'<strong>Yesterday’s result</strong>'+ (state.last.profit>=0?'+':'')+fmt(state.last.profit)+' coins operating profit. Try changing your strategy.':'<strong>Today’s little goal</strong>Click the floor to move your shopkeeper. Open the shop when ready.';save()}
+function toast(message){$('#toast').textContent=message;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,2500)}
+function panel(name,sub,html){$('#panelTitle').textContent=name;$('#panelSub').textContent=sub;$('#panelContent').innerHTML=html;$('#overlay').hidden=false}
+function close(){ $('#overlay').hidden=true }
+function open(name){active=name; if(name==='products')products();else if(name==='stock')stock();else if(name==='marketing')marketing();else if(name==='ledger')ledger();else if(name==='case')challenge();else if(name==='garden')gardenPanel();else if(name==='time')timePanel();}
+function products(){const p=state.products[selected];panel('The little product studio','Set a price for each product. Customers may buy less when prices are high.', '<div class="product-tabs">'+state.products.map((q,i)=>'<button data-select="'+i+'" class="'+(selected===i?'active':'')+'">'+q.icon+' '+q.name+'</button>').join('')+'</div><div class="product-layout"><div class="product-art">'+p.icon+'</div><div class="product-info"><h3>'+p.name+'</h3><p>'+p.stock+' in stock · Cost '+p.cost+' coins each</p><div class="price-line"><span>Selling price</span><b id="priceVal">'+p.price+' ✦</b></div><input class="range" id="priceRange" aria-label="Selling price" type="range" min="'+p.cost+'" max="'+(p.ideal*2)+'" value="'+p.price+'"><div class="figures"><div class="figure"><small>Unit cost</small><b>'+p.cost+'</b></div><div class="figure"><small>Unit profit</small><b id="marginVal">'+(p.price-p.cost)+'</b></div><div class="figure"><small>Margin</small><b id="percentVal">'+Math.round((p.price-p.cost)/p.price*100)+'%</b></div></div></div></div><div class="actions"><button data-close>Save prices</button></div>');
+$('#priceRange').oninput=e=>{p.price=Number(e.target.value);$('#priceVal').textContent=p.price+' ✦';$('#marginVal').textContent=p.price-p.cost;$('#percentVal').textContent=Math.round((p.price-p.cost)/p.price*100)+'%';save()}}
+function stock(){panel('The stock cupboard','Buy five units at a time. Inventory purchases reduce coins; unsold goods stay on the shelf.','<div class="list">'+state.products.map((p,i)=>'<div class="item"><div class="item-icon">'+p.icon+'</div><div><b>'+p.name+'</b><small>'+p.stock+' in stock · '+p.cost+' coins/unit</small></div><button data-buy="'+i+'" '+(state.coins<p.cost*5?'disabled':'')+'>+5 · '+p.cost*5+' ✦</button></div>').join('')+'</div><div class="actions"><button data-close>Back to shop</button></div>')}
+function marketing(){panel('A little love for your shop','A campaign increases tomorrow’s expected visits. The exact sales depend on prices and available inventory.','<div class="item"><div class="item-icon">💌</div><div><b>Moon Mail campaign</b><small>60 coins · approximately +40% demand on the next simulated day</small></div><button id="boost" '+(state.boost||state.coins<60?'disabled':'')+'>'+(state.boost?'Scheduled':'Run campaign')+'</button></div><div class="notice">'+(state.boost?'The mail campaign is scheduled!':'Try comparing your next day with and without promotion.')+'</div>');$('#boost').onclick=()=>{if(state.boost||state.coins<60)return;state.coins-=60;state.boost=true;sync();marketing();toast('Moon Mail scheduled!')}}
+function playDay(){if(!state.products.some(p=>p.stock>0)){toast('Your shelves are empty. Restock first!');open('stock');return}const rows=[];let revenue=0,cogs=0,visits=0,sold=0;let satisfaction=[];const marketingCost=state.boost?60:0;
+state.products.forEach((p,i)=>{const market=state.boost?1.4:1;const willingness=Math.max(0.15,Math.min(1.45,1-(p.price/p.ideal-1)*1.1));const jitter=.85+Math.random()*.3;const wants=Math.max(0,Math.round(p.base*market*willingness*jitter));const n=Math.min(wants,p.stock);p.stock-=n;visits+=Math.max(wants,p.base);sold+=n;revenue+=n*p.price;cogs+=n*p.cost;satisfaction.push(Math.max(45,Math.min(100,90-(p.price/p.ideal-1)*35-(wants-n)*5)));rows.push({name:p.name,icon:p.icon,qty:n,revenue:n*p.price})});
+const fixed=35;const profit=revenue-cogs-fixed-marketingCost;state.coins+=revenue-fixed;state.happy=Math.round(satisfaction.reduce((a,b)=>a+b,0)/Math.max(1,satisfaction.length));state.last={day:state.day,revenue,cogs,fixed,marketingCost,profit,rows,visits,sold};state.history.push(state.last);state.day++;state.boost=false;sync();ledger(true)}
+function ledger(newDay=false){const l=state.last;if(!l){panel('Your business ledger','Your first day is waiting.','<div class="notice">No sales recorded yet. Open the shop to see your revenue, costs and operating profit.</div><div class="actions"><button data-close>Back to shop</button></div>');return;}panel('Day '+l.day+' · Shop ledger',newDay?'The shop has closed for today. Here is how business went!':'Latest completed business day.','<div class="report-grid"><div class="figure"><small>Revenue</small><b>'+fmt(l.revenue)+'</b></div><div class="figure"><small>Total costs</small><b>'+fmt(l.cogs+l.fixed+l.marketingCost)+'</b></div><div class="figure"><small>Operating profit</small><b>'+fmt(l.profit)+'</b></div></div><div class="report-row"><b>Product</b><b>Sold</b><b>Revenue</b></div>'+l.rows.map(x=>'<div class="report-row"><span>'+x.icon+' '+x.name+'</span><span>'+x.qty+'</span><span>'+fmt(x.revenue)+'</span></div>').join('')+'<p>Cost of goods '+fmt(l.cogs)+' · Daily overhead '+l.fixed+' · Promotion '+l.marketingCost+'. Inventory cash spending happens when you buy stock.</p><div class="notice"><b>Business insight:</b> '+(l.profit>=0?'You earned an operating profit. Try testing a different price to see whether demand and profit improve.':'Costs exceeded revenue today. Review prices, inventory and promotion before opening again.')+'</div><div class="actions"><button data-close>Continue to day '+state.day+'</button></div>')}
+function challenge(){panel('The first moon challenge','Business case 01 · Pricing and profitability','<div class="notice">A potted flower costs <b>42 coins</b> to make and sells for <b>75 coins</b>. You sell 5 potted flowers. What is total contribution before fixed costs?</div><div class="case-options"><button data-answer="0">75 coins</button><button data-answer="1">165 coins</button><button data-answer="2">375 coins</button></div><div id="feedback" aria-live="polite"></div><div class="actions"><button data-close>Back to shop</button></div>')}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.open)open(b.dataset.open);if('close' in b.dataset)close();if('select' in b.dataset){selected=Number(b.dataset.select);products()}if('buy' in b.dataset){const p=state.products[Number(b.dataset.buy)];if(state.coins>=p.cost*5){state.coins-=p.cost*5;p.stock+=5;sync();stock();toast('Restocked '+p.name)}}if('answer' in b.dataset){const correct=b.dataset.answer==='1';document.querySelectorAll('.case-options button').forEach(x=>x.classList.remove('correct','wrong'));b.classList.add(correct?'correct':'wrong');let reward='';if(correct&&!state.caseDone){state.caseDone=true;state.coins+=50;reward=' Reward: +50 coins!';sync()}$('#feedback').innerHTML='<div class="notice">'+(correct?'Correct! (75 − 42) × 5 = 165 coins.'+reward:'Not quite. Calculate selling price minus unit cost, then multiply by quantity.')+'</div>'}});
+$('#close').onclick=close;$('#overlay').onclick=e=>{if(e.target===$('#overlay'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});$('#openDay').onclick=playDay;$('#reset').onclick=()=>{panel('Start over?','This replaces your saved shop progress. Your study garden will be kept.','<div class="actions"><button data-close>Cancel</button><button id="confirmReset">Reset shop</button></div>');$('#confirmReset').onclick=()=>{state=defaults();if(typeof studio!=='undefined'){studio.display=[];fsave();displayRender()}sync();close();toast('A fresh little shop!')}};sync();
+// Focus Garden persists separately so resetting a shop does not erase study progress.
+const gardenSeeds=[{name:'Peony',short:'Peony',icon:'🌸',kind:'peony',color:'#e9a8b8',line:'#a97581'},{name:'Carnation',short:'Carnation',icon:'🌺',kind:'carnation',color:'#e9a59c',line:'#b97672'},{name:'Lavender',short:'Lavender',icon:'🪻',kind:'lavender',color:'#c7b2df',line:'#9883b1'},{name:'Moon Tree',short:'Moon Tree',icon:'🌳',kind:'tree',color:'#a9bf86',line:'#718b59'}];
+let gardenState={flowers:[],session:null,seed:0,duration:25,subject:''};
+try{const saved=JSON.parse(localStorage.getItem('lunar-garden-v1'));if(saved&&Array.isArray(saved.flowers))gardenState={...gardenState,...saved};}catch(e){}
+const gardenSave=()=>{try{localStorage.setItem('lunar-garden-v1',JSON.stringify(gardenState))}catch(e){}};
+const gardenTime=()=>{let x=gardenState.session;if(!x)return gardenState.duration*60*1000;return x.paused?Math.max(0,x.remaining):Math.max(0,x.endsAt-Date.now())};
+const clockText=ms=>{let seconds=Math.ceil(ms/1000);return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function plantArt(seed,progress){let x=gardenSeeds[seed]||gardenSeeds[0];let growth=Math.max(.08,Math.min(1,.13+progress*1.15));let bloom=Math.max(0,Math.min(1,(progress-.45)/.55));return '<div class="plant-art '+x.kind+'" style="--growth:'+growth+';--bloom:'+bloom+';--petal:'+x.color+';--petal-line:'+x.line+'" aria-hidden="true"><div class="plant-stem"></div><div class="plant-flower">'+Array.from({length:6},(_,i)=>'<i class="petal" style="--i:'+i+'"></i>').join('')+'<i class="flower-heart"></i></div><div class="plant-pot"></div></div>'}
+function gardenTick(){let x=gardenState.session;if(x&&!x.paused&&gardenTime()<=0){if(!gardenState.flowers.some(a=>a.id===x.id)){gardenState.flowers.push({id:x.id,seed:x.seed,minutes:x.minutes,subject:x.subject,finishedAt:Date.now()});}gardenState.session=null;gardenSave();toast('Your '+gardenSeeds[x.seed].name+' bloomed! Beautiful work.');if(active==='garden'&&!$('#overlay').hidden)gardenPanel()}
+const time=gardenTime(),session=gardenState.session,progress=session?Math.min(1,Math.max(0,1-time/(session.minutes*60000))):0;
+const badge=$('#gardenBadge');if(badge)badge.textContent=session?clockText(time):gardenState.flowers.length?gardenState.flowers.length+' grown':'';
+const clock=$('#focusClock');if(clock)clock.textContent=clockText(time);
+const fill=$('#focusFill');if(fill)fill.style.width=(progress*100)+'%';
+const image=$('#growingPlant');if(image){const art=image.querySelector('.plant-art');if(art){art.style.setProperty('--growth',Math.max(.08,Math.min(1,.13+progress*1.15)));art.style.setProperty('--bloom',Math.max(0,Math.min(1,(progress-.45)/.55)))}}
+const label=$('#gardenStage');if(label)label.textContent=session?(session.paused?'Your plant is resting.':progress<.3?'A tiny sprout…':progress<.7?'Growing quietly…':'Almost in bloom!'):'Plant a little intention.'}
+function gardenPanel(){let s=gardenState.session,seed=s?s.seed:gardenState.seed,progress=s?1-gardenTime()/(s.minutes*60000):0;
+let subject=s?s.subject:gardenState.subject;
+const controls=s?'<div><label>Focusing on</label><p data-no-translate>'+esc(subject||tr('Quiet study'))+'</p></div><div class="focus-clock" id="focusClock">'+clockText(gardenTime())+'</div><div class="focus-track" aria-label="Study session progress"><span id="focusFill" style="width:'+progress*100+'%"></span></div><div class="garden-buttons"><button id="gardenPause">'+(s.paused?'Resume':'Pause')+'</button><button class="secondary" id="gardenCancel">End session</button></div><p>Close this window to return to your shop. The timer continues unless paused.</p>':'<label>Choose a seed</label><div class="seed-options">'+gardenSeeds.map((x,i)=>'<button class="seed '+(i===seed?'selected':'')+'" data-seed="'+i+'"><b>'+x.icon+'</b>'+x.short+'</button>').join('')+'</div><label for="gardenSubject">What are you studying?</label><input id="gardenSubject" placeholder="e.g. Linear Algebra, Business Case…" maxlength="90" value="'+esc(subject)+'"><label for="gardenMinutes">Focus time (minutes)</label><div class="duration-row">'+[15,25,50].map(m=>'<button class="'+(gardenState.duration===m?'selected':'')+'" data-minutes="'+m+'">'+m+'</button>').join('')+'<input type="number" id="gardenMinutes" min="1" max="180" value="'+gardenState.duration+'" aria-label="Custom study minutes"></div><button class="primary" id="gardenStart">Plant & start focus</button>';
+const flowers=gardenState.flowers,minutes=flowers.reduce((a,f)=>a+f.minutes,0);
+panel('Moon Garden','A tiny garden grown by your study time. Choose a seed, focus, then watch it bloom.','<div class="garden-layout"><div class="garden-terrace"><div id="growingPlant">'+plantArt(seed,progress)+'</div><span id="gardenStage" class="garden-caption">Plant a little intention.</span></div><div class="garden-selection">'+controls+'</div></div><div class="garden-summary"><div><b>'+flowers.length+'</b><span>Plants grown</span></div><div><b>'+minutes+'</b><span>Focus minutes</span></div><div><b>'+flowers.length+'</b><span>Completed sessions</span></div></div><h3 class="garden-label">My little collection</h3><div class="garden-collection">'+(flowers.length?flowers.slice().reverse().map(f=>'<div class="garden-tile"><div class="garden-mini">'+plantArt(f.seed,1)+'</div><strong>'+gardenSeeds[f.seed].name+'</strong><small>'+f.minutes+' min · '+esc(f.subject||'Quiet study')+'</small></div>').join(''):'<span class="garden-empty">Your first little flower will appear here.</span>')+'</div>');
+if(s){$('#gardenPause').onclick=()=>{let x=gardenState.session;if(!x)return;if(x.paused){x.paused=false;x.endsAt=Date.now()+x.remaining}else{x.remaining=gardenTime();x.paused=true}gardenSave();gardenPanel()};$('#gardenCancel').onclick=()=>{if(!gardenState.session)return;if(confirm(tr('End this focus session? This seed will not be added to your collection.'))){gardenState.session=null;gardenSave();gardenPanel();gardenTick()}}}
+else{const subjectInput=$('#gardenSubject'),minuteInput=$('#gardenMinutes');subjectInput.oninput=()=>{gardenState.subject=subjectInput.value;gardenSave()};minuteInput.onchange=()=>{gardenState.duration=Math.min(180,Math.max(1,Math.round(Number(minuteInput.value)||25)));minuteInput.value=gardenState.duration;gardenSave()};document.querySelectorAll('[data-seed]').forEach(b=>b.onclick=()=>{gardenState.subject=subjectInput.value;gardenState.duration=Math.min(180,Math.max(1,Math.round(Number(minuteInput.value)||25)));gardenState.seed=Number(b.dataset.seed);gardenSave();gardenPanel()});document.querySelectorAll('[data-minutes]').forEach(b=>b.onclick=()=>{gardenState.duration=Number(b.dataset.minutes);gardenState.subject=subjectInput.value;gardenSave();gardenPanel()});$('#gardenStart').onclick=()=>{if(gardenState.session)return;let m=Math.min(180,Math.max(1,Math.round(Number(minuteInput.value)||25)));gardenState.duration=m;gardenState.subject=subjectInput.value.trim();gardenState.session={id:Date.now()+'-'+Math.random().toString(36).slice(2),seed:gardenState.seed,minutes:m,subject:gardenState.subject,endsAt:Date.now()+m*60000,remaining:m*60000,paused:false};gardenSave();gardenPanel();gardenTick();toast('Focus session started. Happy studying!')}}
+gardenTick()}
+document.addEventListener('visibilitychange',gardenTick);
+window.addEventListener('focus',gardenTick);
+window.addEventListener('storage',e=>{if(e.key==='lunar-garden-v1'&&e.newValue){try{gardenState=JSON.parse(e.newValue);if(active==='garden'&&!$('#overlay').hidden)gardenPanel();else gardenTick()}catch(_){}}});
+setInterval(gardenTick,1000);gardenTick();
+
+// Language and time-of-day settings are distinct from game and study progress.
+const phaseList=[
+ {id:'dawn',en:'Dawn',vi:'Bình minh',icon:'🌅',start:'05:00',end:'06:59',at:'05:45',color:'#f9dfd1',greeting:'The first light is here.'},
+ {id:'morning',en:'Morning',vi:'Buổi sáng',icon:'☀',start:'07:00',end:'10:59',at:'08:30',color:'#fff0ca',greeting:'Good morning, shopkeeper!'},
+ {id:'noon',en:'Noon',vi:'Buổi trưa',icon:'☀',start:'11:00',end:'13:59',at:'12:00',color:'#f8edb9',greeting:'A little sunshine fills the shop.'},
+ {id:'afternoon',en:'Afternoon',vi:'Buổi chiều',icon:'☁',start:'14:00',end:'16:59',at:'15:30',color:'#f6dec6',greeting:'A peaceful afternoon in your shop.'},
+ {id:'sunset',en:'Sunset',vi:'Hoàng hôn',icon:'🌇',start:'17:00',end:'18:59',at:'17:45',color:'#efc2c2',greeting:'The sky is turning rose gold.'},
+ {id:'evening',en:'Evening',vi:'Buổi tối',icon:'☾',start:'19:00',end:'22:59',at:'20:00',color:'#e3daec',greeting:'The moon is watching over your shop.'},
+ {id:'late',en:'Late night',vi:'Đêm khuya',icon:'☽',start:'23:00',end:'04:59',at:'00:30',color:'#c9c3df',greeting:'A quiet little shop under the stars.'}
+];
+const viMap={
+'FLOWER SHOP':'CỬA HÀNG NHỎ','Coins':'Xu','Happiness':'Hài lòng','Day':'Ngày','Reset demo':'Chơi lại','A little shop':'Tiệm nhỏ','under the moon.':'dưới ánh trăng.','Good morning, shopkeeper!':'Chào buổi sáng, chủ tiệm!','The first light is here.':'Những tia nắng đầu tiên đã đến.','A little sunshine fills the shop.':'Nắng nhẹ phủ khắp cửa hàng.','A peaceful afternoon in your shop.':'Một buổi chiều bình yên trong tiệm.','The sky is turning rose gold.':'Bầu trời đang nhuộm sắc vàng hồng.','The moon is watching over your shop.':'Ánh trăng đang soi sáng tiệm nhỏ.','A quiet little shop under the stars.':'Tiệm nhỏ yên bình dưới trời sao.',
+"Today's little goal":'Mục tiêu hôm nay','Stock your shelves and open the shop.':'Bổ sung hàng lên kệ rồi mở cửa tiệm.','Yesterday’s result':'Kết quả hôm qua','Price products':'Định giá sản phẩm','Restock':'Nhập hàng','Business ledger':'Sổ kinh doanh','Ready for customers':'Sẵn sàng đón khách','Shop controls':'Quản lý cửa hàng','Products':'Sản phẩm','Stock':'Kho hàng','Marketing':'Tiếp thị','Ledger':'Sổ sách','Challenge':'Thử thách','Garden':'Khu vườn','Open the shop':'Mở cửa hàng','Play one business day':'Mô phỏng một ngày bán hàng','Playtest 02 · Local save · All values are fictional game coins':'Bản thử nghiệm 01 · Lưu trên trình duyệt · Sử dụng xu ảo','Close':'Đóng',
+'A hand-drawn pastel florist boutique with warm wooden shelves, arch windows and a little crescent moon ornament':'Cửa tiệm hoa và nến vẽ tay với kệ gỗ, cửa sổ vòm và mặt trăng nhỏ',
+'The little product studio':'Góc thiết kế sản phẩm','Set a price for each product. Customers may buy less when prices are high.':'Đặt giá cho từng sản phẩm. Nếu giá quá cao, khách có thể mua ít hơn.','Petal Bouquet':'Bó hoa Petal','Moon Candle':'Nến ánh trăng','Little Gift Box':'Hộp quà nhỏ','Selling price':'Giá bán','Unit cost':'Giá vốn','Unit profit':'Lãi mỗi sản phẩm','Margin':'Biên lợi nhuận','Save prices':'Lưu giá bán','The stock cupboard':'Tủ kho hàng','Buy five units at a time. Inventory purchases reduce coins; unsold goods stay on the shelf.':'Nhập 5 sản phẩm mỗi lần. Tiền mua hàng được trừ vào số xu, hàng chưa bán vẫn còn trên kệ.','Back to shop':'Về cửa hàng',
+'A little love for your shop':'Lan tỏa tình yêu cho cửa hàng','A campaign increases tomorrow’s expected visits. The exact sales depend on prices and available inventory.':'Chiến dịch tăng lượng khách dự kiến trong ngày bán tiếp theo. Doanh số thực tế phụ thuộc vào giá và hàng tồn.','Moon Mail campaign':'Chiến dịch Moon Mail','60 coins · approximately +40% demand on the next simulated day':'60 xu · nhu cầu dự kiến tăng khoảng 40% trong ngày mô phỏng tiếp theo','Scheduled':'Đã lên lịch','Run campaign':'Chạy chiến dịch','The mail campaign is scheduled!':'Chiến dịch thư đã được lên lịch!','Try comparing your next day with and without promotion.':'Thử so sánh ngày có quảng bá và ngày không quảng bá.','Moon Mail scheduled!':'Đã lên lịch Moon Mail!','Your shelves are empty. Restock first!':'Kệ hàng đã hết. Nhập thêm hàng trước nhé!',
+'Your business ledger':'Sổ kinh doanh của em','Your first day is waiting.':'Ngày kinh doanh đầu tiên đang chờ em.','No sales recorded yet. Open the shop to see your revenue, costs and operating profit.':'Chưa có doanh số. Mở cửa hàng để xem doanh thu, chi phí và lợi nhuận hoạt động.','The shop has closed for today. Here is how business went!':'Cửa hàng đã đóng hôm nay. Cùng xem kết quả kinh doanh nhé!','Latest completed business day.':'Ngày kinh doanh gần nhất đã hoàn thành.','Revenue':'Doanh thu','Total costs':'Tổng chi phí','Operating profit':'Lợi nhuận hoạt động','Product':'Sản phẩm','Sold':'Đã bán','Business insight:':'Insight kinh doanh:','You earned an operating profit. Try testing a different price to see whether demand and profit improve.':'Em đã có lợi nhuận hoạt động. Thử thay đổi giá để xem nhu cầu và lợi nhuận có cải thiện không.','Costs exceeded revenue today. Review prices, inventory and promotion before opening again.':'Hôm nay chi phí vượt doanh thu. Xem lại giá, tồn kho và quảng bá trước khi mở cửa tiếp.',
+'The first moon challenge':'Thử thách ánh trăng đầu tiên','Business case 01 · Pricing and profitability':'Business Case 01 · Định giá và lợi nhuận','A candle costs':'Một cây nến tốn','to make and sells for':'để sản xuất và bán với giá','. You sell 5 candles. What is total contribution before fixed costs?':'. Em bán 5 cây nến. Tổng lãi đóng góp trước chi phí cố định là bao nhiêu?','Correct! (75 − 42) × 5 = 165 coins.':'Chính xác! (75 − 42) × 5 = 165 xu.','Reward: +50 coins!':'Phần thưởng: +50 xu!','Not quite. Calculate selling price minus unit cost, then multiply by quantity.':'Chưa đúng rồi. Lấy giá bán trừ giá vốn mỗi sản phẩm, sau đó nhân với số lượng.','Start over?':'Bắt đầu lại?','This replaces your saved shop progress. Your study garden will be kept.':'Thao tác này đặt lại tiến độ cửa hàng. Khu vườn học tập vẫn được giữ nguyên.','Cancel':'Hủy','Reset shop':'Chơi lại cửa hàng','A fresh little shop!':'Một cửa tiệm mới tinh!',
+'Moon Garden':'Vườn ánh trăng','A tiny garden grown by your study time. Choose a seed, focus, then watch it bloom.':'Khu vườn nhỏ lớn lên theo thời gian học của em. Chọn hạt giống, tập trung và ngắm hoa nở.','Focusing on':'Đang tập trung vào','Quiet study':'Học tập yên tĩnh','Study session progress':'Tiến độ phiên học','Resume':'Tiếp tục','Pause':'Tạm dừng','End session':'Kết thúc phiên','Close this window to return to your shop. The timer continues unless paused.':'Đóng cửa sổ để về cửa hàng. Đồng hồ vẫn chạy trừ khi em tạm dừng.','Choose a seed':'Chọn hạt giống','Peony':'Mẫu đơn','Carnation':'Cẩm chướng','Lavender':'Oải hương','Moon Tree':'Cây mặt trăng','What are you studying?':'Em đang học môn gì?','e.g. Linear Algebra, Business Case…':'Ví dụ: Đại số tuyến tính, Business Case…','Focus time (minutes)':'Thời gian tập trung (phút)','Custom study minutes':'Thời gian học tùy chỉnh','Plant & start focus':'Gieo hạt và bắt đầu học','Plants grown':'Cây đã trồng','Focus minutes':'Phút tập trung','Completed sessions':'Phiên hoàn thành','My little collection':'Khu vườn của em','Your first little flower will appear here.':'Bông hoa đầu tiên của em sẽ xuất hiện ở đây.','Plant a little intention.':'Gieo một chút quyết tâm.','Your plant is resting.':'Cây đang nghỉ ngơi.','A tiny sprout…':'Mầm non nhỏ xíu…','Growing quietly…':'Đang lặng lẽ lớn lên…','Almost in bloom!':'Sắp nở hoa rồi!','Focus session started. Happy studying!':'Bắt đầu phiên tập trung. Học vui nha!','End this focus session? This seed will not be added to your collection.':'Kết thúc phiên học? Cây này sẽ không được thêm vào bộ sưu tập.',
+'Time of day':'Thời gian trong ngày','Choose the light and mood of your shop. This does not change business results or your study timer.':'Chọn ánh sáng và bầu không khí của cửa hàng. Việc này không thay đổi kết quả kinh doanh hoặc đồng hồ học tập.','Follow your clock':'Theo giờ thực tế','Automatically follow your device’s local time.':'Tự động theo giờ địa phương trên thiết bị.','Manual preview':'Chọn thời điểm','Auto':'Tự động','Manual':'Thủ công','Dawn':'Bình minh','Morning':'Buổi sáng','Noon':'Buổi trưa','Afternoon':'Buổi chiều','Sunset':'Hoàng hôn','Evening':'Buổi tối','Late night':'Đêm khuya','Change time of day':'Đổi thời gian trong ngày','Select language':'Chọn ngôn ngữ'};
+let userPrefs={lang:'en',mode:'auto',phase:'morning'};try{const p=JSON.parse(localStorage.getItem('lunar-preferences-v1'));if(p)userPrefs={...userPrefs,...p}}catch(e){}
+const prefSave=()=>{try{localStorage.setItem('lunar-preferences-v1',JSON.stringify(userPrefs))}catch(e){}};
+function translateCore(s){
+ if(Object.hasOwn(viMap,s))return viMap[s];
+ let m;
+ if((m=s.match(/^(\d{2}:\d{2}) · (Auto|Manual)$/)))return m[1]+' · '+(m[2]==='Auto'?'Tự động':'Thủ công');
+ if((m=s.match(/^(\d+) items$/)))return m[1]+' sản phẩm';
+ if((m=s.match(/^(\d+) grown$/)))return m[1]+' cây';
+ if((m=s.match(/^A fresh morning, day (\d+)\.$/)))return 'Một ngày mới, ngày '+m[1]+'.';
+ if((m=s.match(/^([+-]?[\d,]+) coins operating profit\. Try changing your strategy\.$/)))return m[1]+' xu lợi nhuận hoạt động. Thử đổi chiến lược nhé.';
+ if((m=s.match(/^(\d+) in stock · Cost (\d+) coins each$/)))return 'Còn '+m[1]+' sản phẩm · Giá vốn '+m[2]+' xu/món';
+ if((m=s.match(/^(\d+) in stock · (\d+) coins\/unit$/)))return 'Còn '+m[1]+' món · '+m[2]+' xu/món';
+ if((m=s.match(/^Day (\d+) · Shop ledger$/)))return 'Ngày '+m[1]+' · Sổ kinh doanh';
+ if((m=s.match(/^Continue to day (\d+)$/)))return 'Tiếp tục đến ngày '+m[1];
+ if((m=s.match(/^Cost of goods ([\d,]+) · Daily overhead (\d+) · Promotion (\d+)\. Inventory cash spending happens when you buy stock\.$/)))return 'Giá vốn '+m[1]+' · Chi phí cố định ngày '+m[2]+' · Quảng bá '+m[3]+'. Tiền mua hàng được chi khi nhập kho.';
+ if((m=s.match(/^([\d,]+) coins$/)))return m[1]+' xu';
+ if((m=s.match(/^Restocked (.+)$/)))return 'Đã nhập thêm '+(viMap[m[1]]||m[1]);
+ if((m=s.match(/^Your (.+) bloomed! Beautiful work\.$/)))return (viMap[m[1]]||m[1])+' của em đã nở rồi! Giỏi quá.';
+ if(s==='Correct! (75 − 42) × 5 = 165 coins. Reward: +50 coins!')return 'Chính xác! (75 − 42) × 5 = 165 xu. Phần thưởng: +50 xu!';
+ if((m=s.match(/^([💐🕯️🎁🌸🌺🪻🌳]+)\s*(.+)$/u))&&viMap[m[2]])return m[1]+' '+viMap[m[2]];
+ if((m=s.match(/^(\d+) min · (.+)$/)))return m[1]+' phút · '+(m[2]==='Quiet study'?'Học tập yên tĩnh':m[2]);
+ return s;
+}
+function tr(s){return userPrefs.lang==='vi'?translateCore(s):s}
+const textOriginal=new WeakMap(), attrOriginal=new WeakMap();
+function localeRender(){
+ document.documentElement.lang=userPrefs.lang==='vi'?'vi':'en';
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;while(node=walker.nextNode()){
+  if(node.parentElement?.closest('script,style,[data-no-translate]'))continue;
+  const raw=node.data;if(!raw.trim())continue;
+  let item=textOriginal.get(node);if(!item||raw!==item.last){item={source:raw,last:raw};textOriginal.set(node,item)}
+  const clean=item.source.trim(),res=tr(clean),next=item.source.replace(clean,res);if(raw!==next){item.last=next;node.data=next}else item.last=raw;
+ }
+ document.querySelectorAll('[aria-label],[title],[placeholder],[data-label],[alt]').forEach(el=>{
+ if(el.closest('[data-no-translate]'))return;let saved=attrOriginal.get(el);if(!saved){saved={};attrOriginal.set(el,saved)}
+ for(const attr of ['aria-label','title','placeholder','data-label','alt']){if(!el.hasAttribute(attr))continue;const raw=el.getAttribute(attr);let item=saved[attr];if(!item||raw!==item.last){item={source:raw,last:raw};saved[attr]=item}
+ const next=tr(item.source);if(raw!==next){item.last=next;el.setAttribute(attr,next)}else item.last=raw;}
+ });
+ document.querySelectorAll('[data-lang]').forEach(b=>{let selected=b.dataset.lang===userPrefs.lang;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected))});
+}
+function currentPhase(date=new Date()){if(userPrefs.mode==='manual')return phaseList.find(x=>x.id===userPrefs.phase)||phaseList[1];const h=date.getHours();return phaseList[h>=5&&h<7?0:h>=7&&h<11?1:h>=11&&h<14?2:h>=14&&h<17?3:h>=17&&h<19?4:h>=19&&h<23?5:6]}
+function timeUpdate(date=new Date()){
+ const p=currentPhase(date),clock=userPrefs.mode==='manual'?p.at:String(date.getHours()).padStart(2,'0')+':'+String(date.getMinutes()).padStart(2,'0');
+ document.documentElement.dataset.phase=p.id;
+ const name=$('#timeName'),icon=$('#timeIcon'),shown=$('#timeClock'),decor=$('#phaseDecor');
+ if(name)name.textContent=p.en;
+ if(icon)icon.textContent=p.icon;
+ if(shown)shown.textContent=clock+' · '+(userPrefs.mode==='auto'?'Auto':'Manual');
+ if(decor)decor.textContent=''
+ if($('#greeting'))$('#greeting').textContent=p.greeting;
+ localeRender();
+}
+function timePanel(){const current=currentPhase();panel('Time of day','Choose the light and mood of your shop. This does not change business results or your study timer.',
+ '<button class="auto-time" id="timeAuto"><span><b>Follow your clock</b><small>Automatically follow your device’s local time.</small></span><span class="auto-mark">'+(userPrefs.mode==='auto'?'✓':'○')+'</span></button><div class="time-grid">'+phaseList.map(p=>'<button class="time-choice '+(current.id===p.id?'selected':'')+'" data-phase-choice="'+p.id+'" style="--phase-card:'+p.color+'"><span class="time-card-icon">'+p.icon+'</span><b>'+p.en+'</b><small>'+p.start+' – '+p.end+'</small></button>').join('')+'</div><div class="actions"><button data-close>Back to shop</button></div>');
+ $('#timeAuto').onclick=()=>{userPrefs.mode='auto';prefSave();timeUpdate();timePanel()};
+ document.querySelectorAll('[data-phase-choice]').forEach(b=>b.onclick=()=>{userPrefs.mode='manual';userPrefs.phase=b.dataset.phaseChoice;prefSave();timeUpdate();timePanel()});
+ localeRender();
+}
+function setLanguage(lang){if(!['en','vi'].includes(lang))return;userPrefs.lang=lang;prefSave();timeUpdate();localeRender()}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLanguage(b.dataset.lang));
+const localeObserver=new MutationObserver(()=>localeRender());
+localeObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+timeUpdate();setInterval(timeUpdate,15000);window.addEventListener('focus',()=>timeUpdate());
+
+const shopSync=sync;sync=function(){shopSync();timeUpdate()};
+// Interactive shop. Each customer is an independent saved record; transactions settle once.
+Object.assign(viMap,{
+ 'Open shop':'Mở cửa hàng','Live shop':'Đang mở cửa','Click the floor to walk · Tap a waiting customer to serve':'Bấm sàn để di chuyển · Bấm khách đang chờ để phục vụ','Click the floor to move your shopkeeper. Open the shop when ready.':'Bấm sàn để di chuyển chủ tiệm. Mở cửa khi đã sẵn sàng.','The shop is open! Customers are arriving.':'Cửa hàng đã mở! Khách đang đến.','Shopkeeper':'Chủ tiệm','Waiting customer':'Khách đang chờ','Customer':'Khách hàng','Shop open':'Đang mở cửa','Close shop':'Đóng cửa','End the day early':'Kết thúc ngày sớm','Finish serving visitors already inside, then close for today?':'Phục vụ xong khách đang ở trong tiệm rồi đóng cửa hôm nay nhé?','Closing…':'Đang đóng cửa…','Today’s revenue':'Doanh thu hôm nay','Items sold':'Sản phẩm đã bán','Customers served':'Khách đã phục vụ','Browsing…':'Đang xem hàng…','Ready!':'Thanh toán!','Too pricey':'Giá hơi cao','Out of stock':'Hết hàng','Thanks!':'Cảm ơn!','Take care!':'Hẹn gặp lại!','Tap to serve':'Bấm để phục vụ','Day completed!':'Đã hoàn thành ngày!','Close the shop before resetting.':'Đóng cửa hàng trước khi chơi lại nhé.','Speed':'Tốc độ','Wait for checkout':'Chờ đến quầy thanh toán','The shop is closing.':'Tiệm đang đóng cửa.','Sale completed':'Đã bán hàng','Customer left without buying':'Khách rời đi mà không mua','One business day in motion':'Một ngày kinh doanh sống động','Your customers are arriving.':'Khách đang vào cửa hàng.','You':'Em'
+});
+const originalTranslate=translateCore;
+translateCore=function(s){let m;if((m=s.match(/^([\d,]+) \/ ([\d,]+) customers$/)))return m[1]+' / '+m[2]+' khách';if((m=s.match(/^\+([\d,]+) coins$/)))return '+'+m[1]+' xu';return originalTranslate(s)};
+const actors=new Map();let liveSpeed=1,livePump=null,shopperSeq=0,ownerEl=null,ownerX=44,ownerY=80,ownerRoute=0;let staffBusy=false;const staffJobs=[];
+const layer=$('#actorLayer'),scene=$('.scene');
+// All visible actors share one plane; computed top follows the live CSS transition.
+function depthFrame(){for(const el of layer.children){const foot=parseFloat(getComputedStyle(el).top);if(Number.isFinite(foot)){const z=String(Math.round(foot*10));if(el.style.zIndex!==z)el.style.zIndex=z}}requestAnimationFrame(depthFrame)}
+requestAnimationFrame(depthFrame);
+for(const src of ['idle-walk.png','basket-empty.png','basket-full.png','paper-bag.png']){const img=new Image();img.src=src}
+
+function setActorPosition(el,x,y,ms=800){if(!el.classList.contains('pet')&&ms>0&&Math.abs(x-Number(el.dataset.x))>.1)el.classList.toggle('facing-left',x<Number(el.dataset.x));el.style.setProperty('--walk-time',ms+'ms');el.style.left=x+'%';el.style.top=y+'%';el.style.zIndex=String(Math.round(y*10));el.dataset.x=x;el.dataset.y=y}
+function createActor(kind,label,x,y){const el=document.createElement('button');el.className='character '+kind+' idling';el.type='button';el.setAttribute('aria-label',label);el.innerHTML='<span class="sprite-frame"></span><span class="carry-item" aria-hidden="true"></span><span class="char-bubble"></span>'+(kind==='owner'?'<span class="owner-mark">You</span>':'');setActorPosition(el,x,y,0);layer.appendChild(el);return el}
+function bubble(actor,text,klass=''){const e=actor.el.querySelector('.char-bubble');e.className='char-bubble '+klass;e.textContent=text;localeRender()}
+function pauseMs(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+function speedMs(ms){return Math.max(100,ms*1.28/liveSpeed)}
+function alive(actor){return actors.get(actor.id)===actor&&state.live&&state.live.token===actor.token}
+async function stepActor(actor,x,y,ms){if(!alive(actor))return false;actor.el.classList.remove('idling','waiting');actor.el.classList.add('walking');const distance=Math.hypot((x-Number(actor.el.dataset.x))*1.5,y-Number(actor.el.dataset.y));const duration=Math.max(speedMs(ms*1.25),distance*122/liveSpeed);setActorPosition(actor.el,x,y,duration);await pauseMs(duration);if(!alive(actor))return false;actor.el.classList.remove('walking');actor.el.classList.add('idling');return true}
+async function waitActor(actor,ms){await pauseMs(speedMs(ms));return alive(actor)}
+function chooseCustomerQueue(count){const q=[];for(let i=0;i<count;i++){let pick=Math.random(),type=state.products.length>=5?(pick<.33?0:pick<.57?1:pick<.76?2:pick<.89?3:4):(pick<.43?0:pick<.78?1:2);q.push({id:'c'+i,type,skin:i%2?1:0,roll:Math.random(),helpWanted:i%3===1,done:false,arrived:false,purchased:false,served:false})}return q}
+function createLiveSession(){let count=Math.round(12*(state.boost?1.4:1));return {token:String(Date.now())+'-'+Math.random().toString(36).slice(2),day:state.day,queue:chooseCustomerQueue(count),closing:false,marketingCost:state.boost?60:0,revenue:0,cogs:0,sold:0,served:0,happyTotal:0,happyCount:0,rows:state.products.map(p=>({name:p.name,icon:p.icon,qty:0,revenue:0}))}}
+function saleDecision(q,p){if(p.stock<=0)return {buy:false,reason:'Out of stock'};const likelihood=Math.max(.12,Math.min(.98,.83-(p.price/p.ideal-1)*.86));return q.roll<=likelihood?{buy:true,reason:null}:{buy:false,reason:'Too pricey'}}
+function settleCustomer(q,manual=false){
+ const l=state.live;if(!l||q.done)return null;const p=state.products[q.type],decision=q.declinedReason?{buy:false,reason:q.declinedReason}:q.picked&&p.stock>0?{buy:true,reason:null}:saleDecision(q,p);const paid=q.picked&&Number.isFinite(q.pickPrice)?q.pickPrice:p.price,cost=q.picked&&Number.isFinite(q.pickCost)?q.pickCost:p.cost;q.done=true;q.served=decision.buy;
+ if(decision.buy){q.purchased=true;p.stock--;state.coins+=paid;l.revenue+=paid;l.cogs+=cost;l.sold++;l.rows[q.type].qty++;l.rows[q.type].revenue+=paid;l.happyTotal+=Math.max(48,Math.min(100,90-(paid/p.ideal-1)*38+((manual||q.assisted)?8:0)));l.served++}
+ else{q.purchased=false;l.happyTotal+=decision.reason==='Out of stock'?55:67}
+ l.happyCount++;sync();liveHud();
+ return {...decision,amount:decision.buy?paid:0}
+}
+function serveActor(actor,manual){
+ if(!alive(actor)||!actor.job)return;
+ if(manual){actor.job.manual=true;const i=staffJobs.indexOf(actor.job);if(i>=0){staffJobs.splice(i,1);staffJobs.unshift(actor.job)}}
+ drainStaff();
+}
+function requestStaff(actor,kind){
+ return new Promise(resolve=>{const job={actor,kind,manual:false,resolve};actor.job=job;staffJobs.push(job);setTimeout(drainStaff,speedMs(350))});
+}
+async function drainStaff(){
+ if(staffBusy)return;staffBusy=true;
+ try{while(staffJobs.length){
+  const job=staffJobs.shift(),actor=job.actor,q=actor.q;
+  try{
+   if(!alive(actor))continue;
+   const x=Number(actor.el.dataset.x),y=Number(actor.el.dataset.y);
+   if(job.kind==='help'){
+    await baseMove(x-4,y+3);if(!alive(actor))continue;
+    bubble({el:ownerEl},'How can I help?');bubble(actor,'Getting advice…');
+    await pauseMs(speedMs(1250));if(!alive(actor))continue;q.assisted=true;save();bubble(actor,'Thank you!');
+   }else{
+    actor.stage='wrapping';bubble(actor,'Waiting for wrapping…');
+    await baseMove(x-3,y+1);if(!alive(actor))continue;
+    actor.el.dataset.carry='';ownerEl.dataset.carry='flowers';
+    await baseMove(35,68);if(!alive(actor))continue;
+    bubble({el:ownerEl},'Wrapping flowers…');
+    await pauseMs(speedMs(2000));if(!alive(actor))continue;
+    bubble({el:ownerEl},'Packing with moon tag…');await pauseMs(speedMs(1100));if(!alive(actor))continue;
+    ownerEl.dataset.carry='wrapped';bubble(actor,'Ready for checkout');
+    await Promise.all([baseMove(19,76),stepActor(actor,25,76,900)]);if(!alive(actor))continue;
+    bubble({el:ownerEl},'Checking out…');actor.stage='checkout';await pauseMs(speedMs(950));if(!alive(actor))continue;
+    const result=settleCustomer(q,job.manual);actor.reserved=false;actor.settled=true;actor.stage='leaving';
+    actor.el.dataset.carry=result?.buy?'wrapped':'';
+    actor.el.classList.remove('waiting');actor.el.classList.add('idling');
+    bubble(actor,result?.buy?'+'+result.amount+' coins':result?.reason||'Take care!',result?.buy?'sale':'no-sale');
+   }
+  }finally{ownerEl.dataset.carry='';bubble({el:ownerEl},'');actor.job=null;job.resolve(alive(actor))}
+ }}finally{staffBusy=false}
+}
+async function runCustomer(actor){
+ const q=actor.q,browseX=[70,64,63,63,62][q.type],browseY=[72,65,58,57,57][q.type];
+ if(!await stepActor(actor,55,86,850))return;
+ if(!await stepActor(actor,63,82,700))return;
+ if(!await stepActor(actor,browseX,browseY,900))return;
+ bubble(actor,'Browsing…');if(!await waitActor(actor,1200))return;
+ if(q.helpWanted??(Number(q.id.slice(1))%3===1)){
+   actor.stage='help';actor.el.classList.add('waiting');bubble(actor,'Need help, please!','ready');
+   if(!await requestStaff(actor,'help'))return;actor.stage='browsing';actor.el.classList.remove('waiting');
+ }
+ const product=state.products[q.type],reserved=[...actors.values()].filter(a=>a!==actor&&a.reserved&&a.q.type===q.type).length;
+ const decision=product.stock-reserved<=0?{buy:false,reason:'Out of stock'}:saleDecision(q,product);
+ if(!decision.buy){q.declinedReason=decision.reason;const result=settleCustomer(q,false);actor.stage='leaving';bubble(actor,result?.reason||'Take care!','no-sale');if(!await waitActor(actor,950))return}
+ else{
+  actor.reserved=true;q.picked=true;q.pickPrice=product.price;q.pickCost=product.cost;
+  actor.el.dataset.carry='flowers';bubble(actor,'Putting flowers in basket…');
+  if(!await waitActor(actor,1000))return;bubble(actor,'');
+  if(!await stepActor(actor,62,80,900))return;
+  if(!await stepActor(actor,52,82,800))return;
+  if(!await stepActor(actor,40,82,800))return;
+  const slot=Number(q.id.slice(1))%3;const tx=30+slot*4,ty=77+slot*1.5;
+  if(!await stepActor(actor,tx,ty,700))return;
+  actor.stage='waiting';actor.el.classList.remove('idling');actor.el.classList.add('waiting');bubble(actor,'Ready to wrap!','ready');actor.el.setAttribute('aria-label','Waiting customer');
+  if(!await requestStaff(actor,'checkout'))return;
+  if(!await waitActor(actor,1100))return;
+ }
+ if(!await stepActor(actor,39,82,700))return;
+ if(!await stepActor(actor,53,83,850))return;
+ if(!await stepActor(actor,54,86,600))return;
+ if(!await stepActor(actor,55,97,900))return;
+ actor.el.style.opacity='0';await pauseMs(240);actor.el.remove();actors.delete(actor.id);maybeFinish();
+}
+function spawnCustomer(q){
+ const l=state.live;if(!l||q.done||actors.has(q.id))return;
+ q.picked=false;q.declinedReason=null;q.assisted=false;
+ const el=createActor(q.skin?'customer-b':'customer-a','Customer',55,97);el.dataset.carry='empty';
+ const actor={el,id:q.id,q,token:l.token,stage:'browsing',settled:false,reserved:false,job:null};actors.set(q.id,actor);
+ q.arrived=true;save();liveHud();el.onclick=e=>{e.stopPropagation();if(actor.job){serveActor(actor,true)}else toast(actor.stage==='browsing'?'Browsing…':'Take care!')};runCustomer(actor)
+}
+function pump(){const l=state.live;if(!l)return;if(l.closing){maybeFinish();return}if(actors.size<3){const next=l.queue.find(q=>!q.done&&!q.skipped&&!actors.has(q.id));if(next)spawnCustomer(next);else maybeFinish()}}
+function maybeFinish(){const l=state.live;if(!l||actors.size>0)return;if(l.queue.some(q=>!q.done&&!q.skipped))return;if(l.routineKey&&!l.closing)return;finishLiveDay()}
+function finishLiveDay(){
+ const l=state.live;if(!l)return;clearInterval(livePump);livePump=null;const fixed=35;state.coins-=fixed;
+ if(l.happyCount)state.happy=Math.round(l.happyTotal/l.happyCount);const profit=l.revenue-l.cogs-fixed-l.marketingCost;
+ state.last={day:l.day,revenue:l.revenue,cogs:l.cogs,fixed,marketingCost:l.marketingCost,profit,rows:l.rows,visits:l.queue.filter(q=>q.done).length,sold:l.sold};state.history.push(state.last);state.day=l.day+1;state.live=null;sync();liveHud();toast('Day completed!');if($('#overlay').hidden)ledger(true)
+}
+function startLiveDay(){if(state.live){if(state.live.closing)return;if(confirm(tr('Finish serving visitors already inside, then close for today?'))){const l=state.live;l.closing=true;l.queue.forEach(q=>{if(!q.done&&!actors.has(q.id))q.skipped=true});save();liveHud();toast('The shop is closing.');maybeFinish()}return}if(!state.products.some(p=>p.stock>0)){toast('Your shelves are empty. Restock first!');open('stock');return}state.live=createLiveSession();state.boost=false;save();liveHud();toast('The shop is open! Customers are arriving.');pump();clearInterval(livePump);livePump=setInterval(pump,2300/liveSpeed)}
+function liveHud(){
+ const l=state.live;document.documentElement.classList.toggle('shop-live',!!l);$('#liveRibbon').hidden=!l;$('#liveMetrics').hidden=!l;
+ const btn=$('#openDay');
+ if(l){$('#liveCount').textContent=l.queue.filter(q=>q.done).length+' / '+l.queue.filter(q=>!q.skipped).length+' customers';$('#liveRevenue').textContent=fmt(l.revenue);$('#liveSold').textContent=l.sold;btn.innerHTML=l.closing?'Closing…':'Close shop<small>End the day early</small>';btn.disabled=!!l.closing;$('#hint').innerHTML='<strong>Live shop</strong>Tap a customer who needs help to prioritize service'}
+ else{btn.disabled=false;btn.innerHTML='Open the shop<small>Play one business day</small>'}
+ localeRender()
+}
+const floorPolygon=[[14,65],[60.9,43.2],[84,65],[83,75],[60,86],[34,90],[15,77]];
+function insideFloor(x,y){let hit=false;for(let i=0,j=floorPolygon.length-1;i<floorPolygon.length;j=i++){const [xi,yi]=floorPolygon[i],[xj,yj]=floorPolygon[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)hit=!hit}return hit}
+function validWalk(x,y){return insideFloor(x,y)&&!(x<39.2&&y<76-(Math.max(14,x)-14)*.41)&&!(x>=40.5&&x<=50&&y>=54&&y<=78)&&!(x>=66.5&&y<69.5)&&!(x>=53.5&&x<=63&&y<53.8)&&!(x>=35&&x<=42.5&&y<56.5)}
+const navGrid=[];for(let y=44;y<=90;y+=2)for(let x=14;x<=84;x+=2)if(validWalk(x,y))navGrid.push([x,y]);
+function nearestWalk(x,y){return navGrid.reduce((best,p)=>Math.hypot(p[0]-x,p[1]-y)<Math.hypot(best[0]-x,best[1]-y)?p:best,navGrid[0])}
+function walkRoute(x,y,tx,ty){
+ const start=nearestWalk(x,y),goal=nearestWalk(tx,ty),key=p=>p.join(','),nodes=new Map(navGrid.map(p=>[key(p),p])),parents=new Map([[key(start),null]]),q=[start];
+ for(let i=0;i<q.length;i++){const p=q[i];if(key(p)===key(goal))break;for(const [dx,dy] of [[2,0],[-2,0],[0,2],[0,-2]]){const k=key([p[0]+dx,p[1]+dy]);if(nodes.has(k)&&!parents.has(k)){parents.set(k,key(p));q.push(nodes.get(k))}}}
+ if(!parents.has(key(goal)))return [start];let path=[];for(let k=key(goal);k!==null;k=parents.get(k))path.push(nodes.get(k));path.reverse();
+ // Compress straight runs without cutting corners through furniture.
+ let out=[];for(let i=0;i<path.length;i++){if(i===0||i===path.length-1||(path[i][0]-path[i-1][0]!==path[i+1][0]-path[i][0])||(path[i][1]-path[i-1][1]!==path[i+1][1]-path[i][1]))out.push(path[i])}if(validWalk(tx,ty)&&Math.hypot(goal[0]-tx,goal[1]-ty)<=1.5)out.push([tx,ty]);return out
+}
+async function moveOwner(x,y){
+ if(!ownerEl)return;let token=++ownerRoute;const path=walkRoute(ownerX,ownerY,x,y);
+ for(const [px,py] of path){if(token!==ownerRoute)return;let dist=Math.hypot((px-ownerX)*1.5,py-ownerY);if(dist<.15)continue;let ms=Math.max(350,dist*114/liveSpeed);ownerEl.classList.remove('idling');ownerEl.classList.add('walking');setActorPosition(ownerEl,px,py,ms);ownerX=px;ownerY=py;await pauseMs(ms)}
+ if(token===ownerRoute){ownerEl.classList.remove('walking');ownerEl.classList.add('idling')}
+}
+scene.addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('.live-ribbon'))return;const box=scene.getBoundingClientRect();const x=(e.clientX-box.left)*100/box.width,y=(e.clientY-box.top)*100/box.height;if(!validWalk(x,y))return;const marker=document.createElement('span');marker.className='walk-target';marker.style.left=x+'%';marker.style.top=y+'%';scene.appendChild(marker);setTimeout(()=>marker.remove(),800);moveOwner(x,y)});
+document.addEventListener('keydown',e=>{if(!$('#overlay').hidden||e.target.closest('input,textarea,select,[contenteditable=true]'))return;const offsets={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3],a:[-3,0],d:[3,0],w:[0,-3],s:[0,3]};let v=offsets[e.key];if(v){e.preventDefault();moveOwner(ownerX+v[0],ownerY+v[1])}});
+ownerEl=createActor('owner','Shopkeeper',ownerX,ownerY);ownerEl.onclick=e=>{e.stopPropagation();toast('Click the floor to move your shopkeeper. Open the shop when ready.')};
+$('#openDay').onclick=startLiveDay;$('#liveSpeed').onclick=()=>{liveSpeed=liveSpeed===1?1.5:1;$('#liveSpeed').textContent='×'+liveSpeed;clearInterval(livePump);if(state.live&&!state.live.closing)livePump=setInterval(pump,2300/liveSpeed)};
+const originalReset=$('#reset').onclick;$('#reset').onclick=()=>{if(state.live){toast('Close the shop before resetting.');return}originalReset()};
+const originalSync=sync;sync=function(){originalSync();liveHud()};
+if(state.live){if(state.live.closing)state.live.queue.forEach(q=>{if(!q.done)q.skipped=true});liveHud();if(state.live.closing)maybeFinish();else{pump();livePump=setInterval(pump,2300/liveSpeed)}}else liveHud();
+
+// Florist hours, morning routine, pets and growing studio.
+const T=(en,vi)=>userPrefs.lang==='vi'?vi:en;
+const readLocal=(key,fallback)=>{try{return {...fallback,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{return fallback}};
+let routine=readLocal('lunar-routine-v1',{enabled:false,open:'08:00',close:'18:00',clock:'real',minute:180,paused:false,cycle:1,doneKey:''});
+const profileKey='lunar-shop-profile-v1';let profile=readLocal(profileKey,{completed:false,name:''});
+const rsave=()=>{try{localStorage.setItem('lunar-routine-v1',JSON.stringify(routine))}catch{}};
+const minutes=s=>{const [h,m]=s.split(':').map(Number);return h*60+m};
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const routineDate=()=>{const d=new Date();if(routine.enabled&&routine.clock==='preview')d.setHours(Math.floor(routine.minute/60),routine.minute%60,0,0);return d};
+const dayKey=()=>{const d=new Date();return routine.clock==='preview'?'preview-'+routine.cycle:[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
+phaseList[6].end='03:59';
+phaseList.push({id:'predawn',en:'Before sunrise',vi:'Rạng sáng',icon:'✧',start:'04:00',end:'04:59',at:'04:30',color:'#d8d7e9',greeting:'The sky is slowly waking up.'});
+const oldPhase=currentPhase;
+currentPhase=function(date){if(userPrefs.mode==='manual')return oldPhase(date);if(routine.enabled)date=routineDate();else date=date||new Date();if((routine.enabled||userPrefs.mode==='auto')&&date.getHours()===4)return phaseList[7];if(routine.enabled){const h=date.getHours();return phaseList[h>=5&&h<7?0:h>=7&&h<11?1:h>=11&&h<14?2:h>=14&&h<17?3:h>=17&&h<19?4:h>=19&&h<23?5:6]}return oldPhase(date)};
+const originalTime=timeUpdate;
+timeUpdate=function(date){originalTime(routine.enabled?routineDate():date);if(userPrefs.mode==='auto'&&routine.enabled&&routine.clock==='preview')$('#timeClock').textContent=hhmm(routine.minute)+' · '+T('Preview','Chạy thử')};
+const changeOpen=open;
+open=function(name){if(name==='schedule'){active=name;schedulePanel()}else if(name==='florist'){active=name;floristPanel()}else changeOpen(name)};
+Object.assign(viMap,{'FLOWER SHOP':'TIỆM HOA','Flower Studio':'Xưởng hoa','Shop hours':'Giờ mở cửa','CLOSED':'ĐÓNG CỬA','PREPARING':'CHUẨN BỊ','OPEN':'MỞ CỬA','Potted Peony':'Chậu mẫu đơn','Flower Basket':'Giỏ hoa','Before sunrise':'Rạng sáng','The sky is slowly waking up.':'Bầu trời đang dần thức giấc.','Cleaning…':'Đang dọn dẹp…','Arranging flowers…':'Đang trang trí hoa…','Hanging the sign…':'Đang treo biển…','Welcome!':'Chào mừng!','A potted flower costs':'Một chậu hoa có giá vốn','to make and sells for':'để sản xuất và bán với giá','You sell 5 potted flowers. What is total contribution before fixed costs?':'Bán 5 chậu hoa. Tổng số dư đảm phí trước chi phí cố định là bao nhiêu?','Playtest 02 · Local save · All values are fictional game coins':'Bản thử nghiệm 02 · Lưu trên trình duyệt · Sử dụng xu ảo'});
+// Preserve old saves: replace former candle and gift-box products, not their inventory.
+if(state.products[1].name==='Moon Candle'){state.products[1].name='Potted Peony';state.products[1].icon='🪴'}
+if(state.products[2].name==='Little Gift Box'){state.products[2].name='Flower Basket';state.products[2].icon='🌷'}
+save();
+let prepKey='',prepStage='',prepToken=0;
+const baseMove=moveOwner;
+moveOwner=function(x,y){if(staffBusy||ownerEl.style.visibility==='hidden'||prepStage==='working')return Promise.resolve();return baseMove(x,y)};
+async function prepareMorning(key){
+ if(prepStage==='working')return;
+ prepKey=key;prepStage='working';const token=++prepToken;
+ ownerEl.style.visibility='visible';ownerX=55;ownerY=97;setActorPosition(ownerEl,55,97,0);
+ await baseMove(44,81);if(token!==prepToken)return;
+ bubble({el:ownerEl},'Cleaning…');await pauseMs(1700);if(token!==prepToken)return;
+ await baseMove(69,73);if(token!==prepToken)return;
+ bubble({el:ownerEl},'Arranging flowers…');await pauseMs(1700);if(token!==prepToken)return;
+ await baseMove(55,85);if(token!==prepToken)return;
+ bubble({el:ownerEl},'Hanging the sign…');await pauseMs(1300);if(token!==prepToken)return;
+ prepStage='ready';bubble({el:ownerEl},'');routineHud();
+}
+let lastWave=0;
+const baseFinish=finishLiveDay;
+finishLiveDay=function(){if(state.live?.routineKey){routine.doneKey=state.live.routineKey;rsave()}baseFinish();routineHud()};
+const baseMaybe=maybeFinish;
+maybeFinish=function(){const l=state.live;if(l?.routineKey&&!l.closing)return;baseMaybe()};
+const baseStart=startLiveDay;
+function closeScheduled(){const l=state.live;if(!l||l.closing)return;l.closing=true;l.queue.forEach(q=>{if(!q.done&&!actors.has(q.id))q.skipped=true});save();liveHud();maybeFinish()}
+$('#openDay').onclick=()=>{if(!routine.enabled||state.live){baseStart();return}schedulePanel();active='schedule'};
+function routineHud(){
+ const b=$('#shopSign'),s=$('#routineStatus'),l=state.live;
+ const d=routineDate(),m=d.getHours()*60+d.getMinutes(),key=dayKey();
+ let status=l&&!l.closing?'OPEN':prepStage==='working'||(routine.enabled&&prepStage==='ready'&&m>=Math.max(0,minutes(routine.open)-90)&&m<minutes(routine.open))?'PREPARING':'CLOSED';
+ b.dataset.status=status;b.textContent=status;
+ s.textContent=routine.enabled?routine.open+' – '+routine.close:T('Set your shop hours','Đặt giờ mở cửa');
+ if(routine.enabled&&!l){
+   if(prepKey===key&&prepStage==='working')ownerEl.style.visibility='visible';
+   else if(m<Math.max(0,minutes(routine.open)-90)||m>=minutes(routine.close)||routine.doneKey===key)ownerEl.style.visibility='hidden';
+   else ownerEl.style.visibility='visible';
+   $('#openDay').innerHTML=T('Shop hours','Giờ mở cửa')+'<small>'+routine.open+' – '+routine.close+'</small>';
+ }else if(!routine.enabled||l)ownerEl.style.visibility='visible';
+ localeRender();
+}
+function routineTick(advance=true){
+ if(!profile.completed){timeUpdate();routineHud();return;}
+ if(routine.enabled&&routine.clock==='preview'&&advance&&!routine.paused&&!document.hidden){routine.minute=Math.min(1439,routine.minute+2);if(routine.minute===1439)routine.paused=true;rsave()}
+ timeUpdate();const d=routineDate(),m=d.getHours()*60+d.getMinutes(),key=dayKey(),a=minutes(routine.open),z=minutes(routine.close),l=state.live;
+ if(routine.enabled){
+  if(l?.routineKey&&(m>=z||l.routineKey!==key)){closeScheduled()}
+  else if(l?.routineKey&&m<z&&!l.closing&&Date.now()-lastWave>9000&&!actors.size&&l.queue.every(q=>q.done||q.skipped)&&state.products.some(p=>p.stock>0)){
+   const q=chooseCustomerQueue(3),n=l.queue.length;q.forEach((x,i)=>x.id='c'+(n+i));l.queue.push(...q);lastWave=Date.now();save();liveHud();pump();
+  }else if(!l&&routine.doneKey!==key&&m>=Math.max(0,a-90)&&m<z){
+   if(prepKey!==key){prepStage='';prepareMorning(key)}
+   if(m>=a&&prepStage==='ready'&&state.products.some(p=>p.stock>0)){baseStart();if(state.live){state.live.routineKey=key;save();bubble({el:ownerEl},'Welcome!');setTimeout(()=>bubble({el:ownerEl},''),1800)}}
+  }
+ }
+ routineHud();
+ if(active==='schedule'&&!$('#overlay').hidden&&$('#scheduleNow'))$('#scheduleNow').textContent=hhmm(m);
+}
+function schedulePanel(){
+ const locked=!!state.live;
+ panel('Shop hours','',`<div class="routine-card"><div class="routine-clock" id="scheduleNow">${hhmm(routineDate().getHours()*60+routineDate().getMinutes())}</div><p>${T('Your shop can follow your device clock or a fast preview day.','Tiệm có thể chạy theo giờ thiết bị hoặc mô phỏng một ngày nhanh.')}</p><div class="hour-fields"><label>${T('Opens at','Mở cửa lúc')}<input id="openAt" type="time" value="${routine.open}" ${locked?'disabled':''}></label><label>${T('Closes at','Đóng cửa lúc')}<input id="closeAt" type="time" value="${routine.close}" ${locked?'disabled':''}></label></div><label class="hour-check"><input type="checkbox" id="hourEnabled" ${routine.enabled?'checked':''} ${locked?'disabled':''}>${T('Automatic opening and closing','Tự động mở và đóng cửa')}</label><div class="actions"><button id="realHours" ${locked?'disabled':''}>${T('Real clock','Giờ thực')}</button><button id="previewHours" ${locked?'disabled':''}>${T('Preview from 03:00','Chạy thử từ 03:00')}</button></div>${routine.clock==='preview'&&routine.enabled?`<div class="actions"><button id="pausePreview">${routine.paused?T('Resume','Tiếp tục'):T('Pause','Tạm dừng')}</button></div>`:''}<p id="hourNotice" class="notice">${locked?T('Close the shop before changing hours.','Đóng cửa tiệm trước khi đổi giờ.'):T('The owner arrives 90 game minutes before opening. Preview: 2 game minutes per second. No sales while the page is closed.','Cô chủ đến trước 90 phút trong game. Chạy thử: 2 phút game mỗi giây. Không bán hàng khi trang đã đóng.')}</p></div>`);
+ function apply(clock){const a=$('#openAt').value,z=$('#closeAt').value;if(!a||!z||minutes(z)<=minutes(a)){$('#hourNotice').textContent=T('Closing must be later than opening, on the same day.','Giờ đóng phải sau giờ mở trong cùng ngày.');return}routine.open=a;routine.close=z;routine.enabled=clock==='preview'||$('#hourEnabled').checked;routine.clock=clock;routine.paused=false;if(clock==='preview'){routine.minute=180;routine.cycle++}prepToken++;prepKey='';prepStage='';bubble({el:ownerEl},'');userPrefs.mode='auto';prefSave();rsave();close();routineTick(false)}
+ $('#realHours').onclick=()=>apply('real');$('#previewHours').onclick=()=>apply('preview');
+ if($('#pausePreview'))$('#pausePreview').onclick=()=>{routine.paused=!routine.paused;rsave();schedulePanel()};
+}
+// Little companions use distinct frames for sitting, standing, walking, napping and eating.
+const petLayout={
+ cat:{name:'Mochi',row:0,home:[56.3,47.6],food:[53.9,51.5],water:[56.1,51.5],walk:[[56.3,54],[54,59],[53,68],[54,78],[48,82],[40,82],[35,78],[40,82],[49,82],[56,78],[55,65],[57,56],[56.3,54]]},
+ dog:{name:'Mây',row:1,home:[60.8,47.6],food:[58.2,51.5],water:[60.5,51.5],walk:[[60.5,54],[63,58],[63,66],[65,73],[70,75],[65,79],[60,80],[59,73],[58,64],[59,55]]}
+};
+const pets={};
+function petFrame(p,frame){p.frame=frame;p.el.style.setProperty('--pet-x',frame*20+'%');p.el.style.setProperty('--pet-y',p.row*100+'%')}
+function petPose(p,pose){
+ p.pose=pose;p.el.dataset.pose=pose;p.el.setAttribute('aria-label',p.name+' · '+pose);
+ petFrame(p,{sit:0,stand:1,walk:2,sleep:4,eat:5,drink:5}[pose]??0);
+}
+function petTalk(p,s){bubble(p,s);clearTimeout(p.talkTimer);p.talkTimer=setTimeout(()=>bubble(p,''),2200)}
+async function petWalk(p,to,token){
+ if(token!==p.token)return false;
+ const [x,y]=to,dx=x-p.x,dy=y-p.y,dist=Math.hypot(dx,dy);if(dist<.1)return true;
+ p.el.classList.toggle('facing-left',dx<0);petPose(p,'stand');await pauseMs(170);
+ if(token!==p.token)return false;petPose(p,'walk');
+ const ms=Math.max(650,dist*190);setActorPosition(p.el,x,y,ms);p.x=x;p.y=y;
+ await pauseMs(ms);if(token!==p.token)return false;petPose(p,'stand');return true;
+}
+async function petReturn(p,to,token){
+ if(p.y>54){for(const point of [[55.5,Math.max(55,p.y)],[56,Math.min(65,Math.max(55,p.y))],[57,55]]){if(!await petWalk(p,point,token))return false}}
+ return petWalk(p,to,token);
+}
+async function petAction(p,action){
+ if(p.busy)return;
+ const token=++p.token;p.busy=true;
+ try{
+  if(action==='sit'||action==='stand'){petPose(p,action);await pauseMs(1800+Math.random()*2600)}
+  else if(action==='walk'){
+   for(const point of p.walk){if(!await petWalk(p,point,token))return;if(p.climateShift)break} 
+   if(!await petWalk(p,p.home,token))return;petPose(p,'sit');
+  }else if(action==='cool'){
+   const spot=p.kind==='cat'?[56,59]:[61,59];
+   if(!await petReturn(p,spot,token))return;petPose(p,'sleep');await pauseMs(6500+Math.random()*7000);p.energy=Math.min(100,p.energy+35);
+  }else if(action==='sleep'){
+   if(!await petReturn(p,p.home,token))return;petPose(p,'sleep');petTalk(p,'Z z z');await pauseMs(p.kind==='dog'?10000+Math.random()*10000:7000+Math.random()*8000);p.energy=100;
+  }else if(action==='eat'||action==='drink'){
+   if(!await petReturn(p,action==='eat'?p.food:p.water,token))return;p.el.classList.remove('facing-left');petPose(p,action);await pauseMs(3500);if(action==='eat')p.hunger=0;else p.thirst=0;
+   if(token!==p.token)return; if(!await petWalk(p,p.home,token))return;petPose(p,'sit');
+  }
+ }finally{if(token===p.token){p.busy=false; if(p.pose==='walk'||p.pose==='eat'||p.pose==='drink')petPose(p,'sit')}}
+}
+// Autonomous companions: needs and time of day drive behavior; no command UI.
+function choosePetAction(p,phase,elapsed,roll=Math.random()){
+ const night=phase==='late'||phase==='evening'||phase==='predawn';
+ const {season,weather}=document.documentElement.dataset,hot=weather==='hot'||(season==='summer'&&!night&&weather==='clear'),cold=season==='winter'||weather==='snow',wet=weather==='rain';
+ const climateShift=p.climateShift;p.climateShift=false;
+ p.hunger=Math.min(100,p.hunger+elapsed*.48);
+ p.thirst=Math.min(100,p.thirst+elapsed*(hot?1.25:.63));
+ p.energy=Math.max(0,p.energy-elapsed*(p.pose==='sleep'?0:.52));
+ if(p.thirst>=(hot?53:72))return 'drink';
+ if(p.hunger>=78)return 'eat';
+ if(hot){if(climateShift&&p.lastAction!=='drink')return 'drink';if(p.lastAction!=='cool'&&roll<.7)return 'cool';if(roll<.85)return 'sit'}
+ if(cold||wet){if(climateShift&&p.lastAction!=='sleep')return 'sleep';if(p.lastAction!=='sleep'&&roll<.7)return 'sleep';if(roll<.83)return 'sit'}
+ if(p.energy<=35||(night&&p.kind==='dog'&&p.pose!=='sleep'&&roll<.5))return 'sleep';
+ const options=p.kind==='cat'
+   ? (night?['walk','walk','sit','sleep','stand']:['walk','sit','sleep','sleep','stand'])
+   : (night?['sleep','sit','sleep','stand','walk']:['walk','walk','sit','stand','sleep']);
+ const available=options.filter(a=>a!==p.lastAction);
+ return available[Math.min(available.length-1,Math.floor(roll*available.length))]||'sit';
+}
+async function petLife(p){
+ if(document.hidden||p.busy){setTimeout(()=>petLife(p),1500);return}
+ const now=Date.now(),elapsed=Math.min(40,Math.max(0,(now-p.lastTick)/1000));p.lastTick=now;
+ const action=choosePetAction(p,document.documentElement.dataset.phase,elapsed);
+ p.lastAction=action;
+ await petAction(p,action);
+ setTimeout(()=>petLife(p),2500+Math.random()*5000);
+}
+Object.entries(petLayout).forEach(([kind,d])=>{
+ const [x,y]=d.home,el=document.createElement('div');el.className='character pet '+kind;el.setAttribute('aria-hidden','true');
+ el.innerHTML='<span class="sprite-frame"></span><span class="char-bubble"></span>';
+ layer.append(el);setActorPosition(el,x,y,0);
+ const p={...d,kind,el,x,y,token:0,busy:false,pose:'sit',frame:0,hunger:25+Math.random()*23,thirst:30+Math.random()*22,energy:80+Math.random()*15,lastTick:Date.now(),lastAction:'sit'};pets[kind]=p;petPose(p,'sit');
+ setTimeout(()=>petLife(p),kind==='cat'?2500:5500);
+});
+setInterval(()=>{for(const p of Object.values(pets))if(p.pose==='walk')petFrame(p,p.frame===2?3:2)},265);
+const flowers=[{en:'Peony',vi:'Mẫu đơn',icon:'🌸',cost:15},{en:'Carnation',vi:'Cẩm chướng',icon:'🌺',cost:12},{en:'Tulip',vi:'Tulip',icon:'🌷',cost:9},{en:"Baby’s breath",vi:'Hoa baby',icon:'✿',cost:6}];
+let studio=readLocal('lunar-florist-v1',{beds:[null,null,null],stems:[3,3,3,3],recipe:[0,0,0,0],seed:0,wrap:'rose',ribbon:'rose',display:[]});
+if(!Array.isArray(studio.display))studio.display=[];studio.display=studio.display.slice(0,state.products[0].stock);
+const fsave=()=>{try{localStorage.setItem('lunar-florist-v1',JSON.stringify(studio))}catch{}};
+function floristPanel(){
+ let locked=!!state.live,total=studio.recipe.reduce((a,b)=>a+b,0);
+ const name=f=>T(f.en,f.vi),disabled=locked?'disabled':'';
+ panel('Flower Studio',T('Grow stems, harvest flowers and design bouquets for your shop.','Trồng hoa, thu hoạch và tự thiết kế bó hoa để bán trong tiệm.'),`
+ <div class="notice">${locked?T('The shop is open. You can craft after closing.','Tiệm đang mở. Em có thể làm hoa sau khi đóng cửa.'):T('The shop is closed. Take your time in the flower studio.','Tiệm đang đóng cửa. Em có thể thong thả chăm hoa.')}</div>
+ <h3>${T('Nursery','Vườn ươm')}</h3><div class="seed-choices">${flowers.map((f,i)=>`<button data-seed-florist="${i}" class="${studio.seed===i?'picked':''}" ${disabled}>${f.icon} ${name(f)} · ${f.cost} ✦</button>`).join('')}</div>
+ <div class="flower-beds">${studio.beds.map((b,i)=>`<div class="flower-bed"><div class="bed-art">${b?(b.ready?(Date.now()>=b.ready?flowers[b.type].icon:'🌱'):'🌱'):'·'}</div><b>${b?name(flowers[b.type]):T('Empty pot','Chậu trống')}</b><small data-bed-clock="${i}">${b&&b.ready?Math.max(0,Math.ceil((b.ready-Date.now())/1000))+'s':''}</small><button data-bed="${i}" ${disabled} ${!b&&state.coins<flowers[studio.seed].cost?'disabled':''}>${!b?T('Plant','Gieo hạt'):!b.ready?T('Water','Tưới nước'):Date.now()>=b.ready?T('Harvest','Thu hoạch'):T('Growing…','Đang lớn…')}</button></div>`).join('')}</div>
+ <h3>${T('Bouquet workshop','Bàn bó hoa')}</h3><div class="bouquet-layout"><div class="bouquet-preview"><canvas id="liveBouquetPreview" aria-label="Bouquet preview"></canvas><small>${total}/8 ${T('stems','cành')}</small></div><div>${flowers.map((f,i)=>`<div class="stem-row"><span>${f.icon} ${name(f)} <small>(${studio.stems[i]})</small></span><button data-stem="${i}" data-dir="-1" ${locked||!studio.recipe[i]?'disabled':''}>−</button><b>${studio.recipe[i]}</b><button data-stem="${i}" data-dir="1" ${locked||total>=8||studio.recipe[i]>=studio.stems[i]?'disabled':''}>+</button></div>`).join('')}<div class="seed-choices">${['rose','cream','sage'].map((w,i)=>`<button data-wrap="${w}" class="${studio.wrap===w?'picked':''}" ${disabled}>${[T('Pink','Hồng'),T('Cream','Kem'),T('Sage','Xanh')][i]}</button>`).join('')}</div><small class="wrap-choice-label">${T('Ribbon','Ruy băng')}</small><div class="seed-choices">${['rose','cream','sage'].map((r,i)=>`<button data-ribbon="${r}" class="${studio.ribbon===r?'picked':''}" ${disabled}>${[T('Pink','Hồng'),T('Cream','Kem'),T('Sage','Xanh')][i]}</button>`).join('')}</div></div></div><div class="actions"><button id="craftBouquet" ${locked||total<3||state.coins<5?'disabled':''}>${T('Make bouquet · 5 coins','Bó hoa · 5 xu')}</button></div><p>${T('Use 3–8 stems. A finished bouquet adds one unit to your shop stock.','Dùng 3–8 cành. Bó hoa hoàn thành được thêm một sản phẩm vào kho.')}</p>`);
+ drawBouquet($('#liveBouquetPreview'),studio.recipe,studio.wrap,studio.ribbon);
+ document.querySelectorAll('[data-seed-florist]').forEach(b=>b.onclick=()=>{if(state.live)return;studio.seed=+b.dataset.seedFlorist;fsave();floristPanel()});
+ document.querySelectorAll('[data-bed]').forEach(b=>b.onclick=()=>{if(state.live)return;const i=+b.dataset.bed,p=studio.beds[i];if(!p){let f=flowers[studio.seed];if(state.coins<f.cost)return;state.coins-=f.cost;studio.beds[i]={type:studio.seed,ready:0}}else if(!p.ready)p.ready=Date.now()+22500;else if(Date.now()>=p.ready){studio.stems[p.type]+=3;studio.beds[i]=null}else return;fsave();sync();floristPanel()});
+ document.querySelectorAll('[data-stem]').forEach(b=>b.onclick=()=>{if(state.live)return;const i=+b.dataset.stem,n=+b.dataset.dir;if(n===1&&(total>=8||studio.recipe[i]>=studio.stems[i])||n===-1&&studio.recipe[i]===0)return;studio.recipe[i]+=n;fsave();floristPanel()});
+ document.querySelectorAll('[data-wrap]').forEach(b=>b.onclick=()=>{if(state.live)return;studio.wrap=b.dataset.wrap;fsave();floristPanel()});
+ document.querySelectorAll('[data-ribbon]').forEach(b=>b.onclick=()=>{if(state.live)return;studio.ribbon=b.dataset.ribbon;fsave();floristPanel()});
+ $('#craftBouquet').onclick=()=>{if(state.live||total<3||total>8||state.coins<5||studio.recipe.some((n,i)=>n>studio.stems[i]))return;let cost=5;studio.recipe.forEach((n,i)=>{cost+=n*flowers[i].cost/3;studio.stems[i]-=n});studio.display.push({recipe:[...studio.recipe],wrap:studio.wrap,ribbon:studio.ribbon});studio.recipe=[0,0,0,0];state.coins-=5;const p=state.products[0];p.cost=Math.round((p.stock*p.cost+cost)/(p.stock+1));p.stock++;fsave();sync();displayRender();floristPanel();toast(T('Your bouquet is ready for sale!','Bó hoa của em đã sẵn sàng để bán!'))};
+}
+setInterval(()=>{if(active==='florist'&&!$('#overlay').hidden){let refresh=false;document.querySelectorAll('[data-bed-clock]').forEach(el=>{const b=studio.beds[+el.dataset.bedClock];if(b?.ready){const n=Math.max(0,Math.ceil((b.ready-Date.now())/1000));if(n===0&&el.textContent!=='0s')refresh=true;el.textContent=n+'s'}});if(refresh)floristPanel()}},1000);
+const prevLang=setLanguage;setLanguage=function(lang){prevLang(lang);routineHud();if(!$('#overlay').hidden&&active==='florist')floristPanel();if(!$('#overlay').hidden&&active==='schedule')schedulePanel()};
+setInterval(routineTick,1000);routineTick(false);
+
+// Shop naming and the personalized bouquet rack.
+const nameKey='lunar-shop-name-v1';
+let shopName='YENELUNE';
+try{const savedName=localStorage.getItem(nameKey);if(savedName&&!/^lunar\s*&\s*co\.?$/i.test(savedName.trim()))shopName=savedName;else if(savedName)localStorage.setItem(nameKey,shopName)}catch{}
+function renameRender(){for(const e of [$('#shopNameBoard'),$('.brand h1')]){if(e)e.textContent=shopName}const label=ownerEl?.querySelector('.owner-mark');if(label){label.setAttribute('data-no-translate','');label.textContent=profile.name||T('You','Bạn')}if(profile.name)ownerEl.setAttribute('aria-label',profile.name)}
+function renamePanel(){
+ active='rename';
+ panel(T('Your flower shop','Tiệm hoa của em'),T('Choose a name for your little shop.','Đặt tên cho tiệm hoa nhỏ của em.'),`<form id="renameForm" class="rename-form"><label for="newShopName">${T('Shop name','Tên tiệm')}</label><input id="newShopName" maxlength="28" required data-no-translate placeholder="YENELUNE"><div class="actions"><button type="submit">${T('Save name','Lưu tên')}</button></div></form>`);
+ const inp=$('#newShopName');inp.value=shopName;inp.focus();inp.select();
+ $('#renameForm').onsubmit=e=>{e.preventDefault();const n=inp.value.trim();if(!n)return;shopName=n.slice(0,28);try{localStorage.setItem(nameKey,shopName)}catch{}renameRender();close();toast(T('Your shop has a new name!','Tiệm hoa đã có tên mới!'))};
+}
+function ellipse(ctx,x,y,rx,ry,fill,stroke,rot=0){
+ ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.4;ctx.stroke()}
+}
+function drawBouquet(canvas,recipe,wrap,ribbon='rose'){
+ const c=canvas.getContext('2d');canvas.width=180;canvas.height=195;c.clearRect(0,0,180,195);c.lineJoin='round';c.lineCap='round';
+ const kinds=[];recipe.forEach((n,i)=>{for(let k=0;k<n;k++)kinds.push(i)});
+ if(!kinds.length){c.font='28px Georgia';c.fillStyle='#bd9b89';c.textAlign='center';c.fillText('✧',90,80);return}
+ const slots=[[90,34],[58,50],[120,52],[37,76],[142,76],[77,83],[108,88],[90,62]];
+ const colors=[['#e8a3b0','#c77a8b','#f5cbd0'],['#e8b1a2','#b87971','#f7d4bf'],['#e6acba','#bf7d8f','#f7ccd2'],['#fff9e6','#c7ac82','#f5e9cb']];
+ kinds.forEach((kind,i)=>{const [x,y]=slots[i];c.beginPath();c.moveTo(90,142);c.quadraticCurveTo((90+x)/2,y+35,x,y);c.strokeStyle='#718556';c.lineWidth=3.6;c.stroke();
+ for(let j=0;j<2;j++){const xx=x+(90-x)*(.33+j*.22),yy=y+26+j*18;ellipse(c,xx+(j?7:-7),yy,5,13,'#91a271','#71875a',j?-.8:.8)}});
+ c.fillStyle=({rose:'#eac2c3',cream:'#f2e0b8',sage:'#c3d3b5'})[wrap]||'#eac2c3';c.strokeStyle='#aa8b75';c.lineWidth=2;
+ c.beginPath();c.moveTo(25,97);c.quadraticCurveTo(90,117,155,97);c.lineTo(105,178);c.quadraticCurveTo(90,183,77,178);c.closePath();c.fill();c.stroke();
+ c.beginPath();c.moveTo(25,97);c.lineTo(106,148);c.lineTo(155,97);c.strokeStyle='#b89983';c.stroke();
+ kinds.forEach((kind,i)=>{const [x,y]=slots[i],pal=colors[kind];
+ if(kind===2){ellipse(c,x-9,y,8,15,pal[0],pal[1],-.25);ellipse(c,x+9,y,8,15,pal[2],pal[1],.25);ellipse(c,x,y+4,9,15,pal[0],pal[1]);}
+ else if(kind===3){for(let j=0;j<7;j++){const a=j/7*Math.PI*2;ellipse(c,x+Math.cos(a)*10,y+Math.sin(a)*10,5,5,pal[0],pal[1]);ellipse(c,x+Math.cos(a)*10,y+Math.sin(a)*10,1.4,1.4,'#ddc27d',null)}}
+ else{const n=kind===0?9:12,rad=kind===0?12:11;for(let ring=0;ring<2;ring++)for(let j=0;j<n;j++){const a=j/n*Math.PI*2+ring*.25;ellipse(c,x+Math.cos(a)*(rad-ring*5),y+Math.sin(a)*(rad-ring*5),kind===0?9:6,kind===0?6:5,ring?pal[2]:pal[0],pal[1],a)}ellipse(c,x,y,5,4,'#d99a91',pal[1])}});
+ c.strokeStyle=({rose:'#a46d70',cream:'#b69a74',sage:'#788d65'})[ribbon]||'#a46d70';c.fillStyle=({rose:'#d993a1',cream:'#ead7b1',sage:'#afc39b'})[ribbon]||'#d993a1';c.lineWidth=1.8;for(const d of [-1,1]){c.beginPath();c.moveTo(91,153);c.bezierCurveTo(91+d*31,135,91+d*30,170,91,155);c.fill();c.stroke();c.beginPath();c.moveTo(91,155);c.quadraticCurveTo(91+d*8,170,91+d*17,176);c.stroke()}ellipse(c,91,154,5,5,({rose:'#d993a1',cream:'#ead7b1',sage:'#afc39b'})[ribbon]||'#d993a1','#a48b78');
+}
+function displayRender(){
+ const target=$('#bouquetRack');if(!target)return;
+ let records=studio.display.slice(0,6);target.replaceChildren();
+ records.forEach((d,i)=>{let c=document.createElement('canvas');c.className='rack-bouquet';c.dataset.slot=i;c.setAttribute('aria-hidden','true');drawBouquet(c,d.recipe,d.wrap,d.ribbon);target.append(c)});
+ $('#rackOpen').setAttribute('aria-label',T('Custom bouquet display','Kệ bó hoa tự thiết kế')+' · '+studio.display.length);
+}
+function rackPanel(){
+ active='rack';
+ panel(T('Your bouquet collection','Kệ bó hoa của em'),T('These are bouquets you made yourself, ready for sale.','Đây là những bó hoa em đã tự thiết kế, sẵn sàng bày bán.'),`<div class="collection-grid">${studio.display.length?studio.display.map((d,i)=>`<div class="collection-item"><canvas data-collection="${i}"></canvas><b>${T('Handmade bouquet','Bó hoa thủ công')} ${i+1}</b><small>${d.recipe.reduce((a,b)=>a+b,0)} ${T('stems','cành')} · ${state.products[0].price} ✦</small></div>`).join(''):`<div class="notice">${T('The display is empty. Make a bouquet in the Flower Studio to fill it.','Kệ hiện chưa có hoa. Hãy tự thiết kế một bó hoa trong Xưởng hoa nhé.')}</div>`}</div><div class="actions"><button data-open="florist">${T('Flower Studio','Xưởng hoa')}</button></div>`);
+ document.querySelectorAll('[data-collection]').forEach(c=>{const d=studio.display[+c.dataset.collection];drawBouquet(c,d.recipe,d.wrap,d.ribbon)});
+}
+const petOpenBefore=open;open=function(name){if(name==='rename')renamePanel();else if(name==='rack')rackPanel();else if(name==='gifts')giftPanel();else petOpenBefore(name)};
+const oldSettle=settleCustomer;settleCustomer=function(q,manual=false){
+ const result=oldSettle(q,manual);if(result?.buy&&q.type===0&&studio.display.length){studio.display.shift();fsave();displayRender();if(active==='rack'&&!$('#overlay').hidden)rackPanel()}return result;
+};
+const oldLanguage=setLanguage;setLanguage=function(lang){oldLanguage(lang);renameRender();displayRender();if(!$('#overlay').hidden){if(active==='rename')renamePanel();if(active==='rack')rackPanel();if(active==='gifts')giftPanel();}};
+renameRender();displayRender();
+
+Object.assign(viMap,{'Shop settings':'Cài đặt cửa hàng','Scented Candle':'Nến thơm','Greeting Card':'Thiệp chúc mừng','Gift display':'Kệ quà tặng'});
+const giftChoices={
+ scent:[['Lavender','Oải hương'],['Rose','Hoa hồng'],['Vanilla','Vani']],
+ jar:[['Blush pink','Hồng phấn','#e5c0cf'],['Sage green','Xanh lá','#bdd1b8'],['Cream','Kem','#eee0b7']],
+ motif:[['Moon','Mặt trăng','☾'],['Flower','Hoa','✿'],['Star','Ngôi sao','✧']],
+ paper:[['Blush pink','Hồng phấn','#efcbd0'],['Lilac','Tím nhạt','#dfd1e8'],['Ivory','Kem','#f4e4c9']]
+};
+let giftDesign={scent:0,jar:0,motif:0,paper:0};
+function giftSelection(key){return giftChoices[key][giftDesign[key]]||giftChoices[key][0]}
+function giftRecords(){return state.giftCrafts||(state.giftCrafts={job:null,made:[]})}
+function startGift(kind,now=Date.now()){
+ const g=giftRecords(),p=state.products[kind];if(g.job||![3,4].includes(kind)||!p||state.coins<p.cost)return false;
+ const keys=kind===3?['scent','jar']:['motif','paper'];const option=keys.map(k=>giftDesign[k]);
+ state.coins-=p.cost;g.job={kind,option,started:now,ends:now+(kind===3?6500:4000)};save();return true;
+}
+function finishGift(now=Date.now()){
+ const g=giftRecords(),j=g.job;if(!j||j.ends>now)return false;
+ const p=state.products[j.kind];p.stock++;g.made.push({kind:j.kind,option:j.option});if(g.made.length>50)g.made.shift();g.job=null;save();return true
+}
+function giftPanel(){
+ active='gifts';finishGift();const g=giftRecords(),job=g.job;
+ const select=(key,label)=>'<label>'+label+'<select data-gift-design="'+key+'">'+giftChoices[key].map((x,i)=>'<option value="'+i+'" '+(giftDesign[key]===i?'selected':'')+'>'+T(x[0],x[1])+'</option>').join('')+'</select></label>';
+ const n=(kind,label)=>'<button data-craft="'+kind+'" '+(job||state.coins<state.products[kind].cost?'disabled':'')+'>'+label+' · '+state.products[kind].cost+' ✦</button>';
+ panel(T('Little gift workshop','Xưởng quà nhỏ'),T('Make scented candles and greeting cards for your flower shop.','Tự làm nến thơm và thiệp để bày bán trong tiệm.'),`<img class="gift-workshop-art" src="gift-workshop.png" alt="${T('Candle and stationery workbenches','Góc làm nến và thiệp')}"><div class="gift-stations"><section class="gift-station"><h3>${T('Candle bench','Bàn làm nến')}</h3><div class="craft-preview"><div class="candle-preview" id="candlePreview">☾</div></div>${select('scent',T('Scent','Mùi hương'))}${select('jar',T('Jar colour','Màu lọ'))}${n(3,T('Pour & make candle','Đổ sáp và làm nến'))}<small>${state.products[3].stock} ${T('in stock','trong kho')} · ${T('Price','Giá bán')} ${state.products[3].price} ✦</small><button data-select="3">${T('Set price','Đặt giá')}</button></section><section class="gift-station"><h3>${T('Card desk','Bàn làm thiệp')}</h3><div class="craft-preview"><div class="card-preview" id="cardPreview">☾</div></div>${select('motif',T('Motif','Họa tiết'))}${select('paper',T('Paper colour','Màu giấy'))}${n(4,T('Make card','Làm thiệp'))}<small>${state.products[4].stock} ${T('in stock','trong kho')} · ${T('Price','Giá bán')} ${state.products[4].price} ✦</small><button data-select="4">${T('Set price','Đặt giá')}</button></section></div>${job?`<div class="gift-job"><span id="giftJobText">${T('Making your gift…','Đang làm quà…')}</span><progress id="giftProgress" max="1" value="0"></progress></div>`:''}${g.made.length?`<div class="gift-recent">${g.made.slice(-5).reverse().map(r=>{const keys=r.kind===3?['scent','jar']:['motif','paper'];return '<span>'+(r.kind===3?'🕯 ':'✉ ')+keys.map((k,i)=>T(...giftChoices[k][r.option[i]].slice(0,2))).join(' · ')+'</span>'}).join('')}</div>`:''}<div class="actions"><button data-close>${T('Back to shop','Về cửa hàng')}</button></div>`);
+ const update=()=>{if($('#candlePreview'))$('#candlePreview').style.setProperty('--jar',giftSelection('jar')[2]);if($('#cardPreview')){$('#cardPreview').style.setProperty('--paper',giftSelection('paper')[2]);$('#cardPreview').textContent=giftSelection('motif')[2]}};
+ document.querySelectorAll('[data-gift-design]').forEach(el=>el.onchange=()=>{giftDesign[el.dataset.giftDesign]=Number(el.value);update()});
+ document.querySelectorAll('[data-craft]').forEach(el=>el.onclick=()=>{if(startGift(Number(el.dataset.craft))){sync();giftPanel()}});
+ update();
+}
+function giftTick(){
+ const job=state.giftCrafts?.job;if(!job)return;
+ if(finishGift()){sync();toast(T('A handmade gift is ready!','Đã làm xong món quà!'));if(active==='gifts'&&!$('#overlay').hidden)giftPanel();return}
+ const progress=$('#giftProgress');if(progress)progress.value=Math.max(0,Math.min(1,(Date.now()-job.started)/(job.ends-job.started)));
+}
+setInterval(giftTick,200);
+Object.assign(viMap,{'Gift Studio':'Xưởng quà','Packing with moon tag…':'Đang cho vào túi tag trăng…','Little gift workshop':'Xưởng quà nhỏ'});
+// First-use shop setup and persistent shopkeeper profile.
+function validShopHours(a,z){
+ const valid=s=>typeof s==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+ return valid(a)&&valid(z)&&minutes(a)<minutes(z);
+}
+function setupPanel(first=!profile.completed,draft=null){
+ active='setup';const locked=!!state.live;
+ const values=draft||{shop:shopName,owner:profile.name||'',open:routine.open,close:routine.close};
+ panel(T(first?'Welcome to your flower shop':'Shop settings',first?'Chào mừng đến tiệm hoa của em':'Cài đặt cửa hàng'),
+ T(first?'Make this little shop yours.':'Your shop and opening routine.',first?'Hãy tạo tiệm hoa nhỏ của riêng mình.':'Thông tin tiệm và lịch mở cửa của em.'),
+ `<form id="setupForm" class="setup-form"><div class="setup-lang"><button type="button" data-setup-lang="en" class="${userPrefs.lang==='en'?'picked':''}">English</button><button type="button" data-setup-lang="vi" class="${userPrefs.lang==='vi'?'picked':''}">Tiếng Việt</button></div><label for="setupShop">${T('Shop name','Tên cửa hàng')}<input id="setupShop" maxlength="28" required data-no-translate placeholder="YENELUNE"></label><label for="setupOwner">${T('Your name','Tên của bạn')}<input id="setupOwner" maxlength="24" required data-no-translate placeholder="${T('Your name','Tên của bạn')}"></label><div class="setup-hours"><label for="setupOpen">${T('Opening time','Giờ mở cửa')}<input id="setupOpen" type="time" required ${locked?'disabled':''}></label><label for="setupClose">${T('Closing time','Giờ đóng cửa')}<input id="setupClose" type="time" required ${locked?'disabled':''}></label></div><p class="notice" id="setupNotice">${locked?T('Your shop is currently open. You can change the hours after it closes.','Tiệm đang mở. Em có thể đổi giờ sau khi đóng cửa.'):T('The shop opens and closes automatically following your schedule.','Tiệm sẽ tự động mở và đóng cửa theo giờ em đã chọn.')}</p><div class="actions"><button type="submit" id="setupSave">${T(first?'Start playing':'Save settings',first?'Bắt đầu chơi':'Lưu cài đặt')}</button></div>${!first?`<div class="setup-clock-options"><small>${T('Game clock','Đồng hồ game')}</small><div class="actions"><button type="button" id="setupReal" ${locked?'disabled':''}>${T('Real time','Giờ thực')}</button><button type="button" id="setupPreview" ${locked?'disabled':''}>${T('Preview from 03:00','Chạy thử từ 03:00')}</button>${routine.clock==='preview'?`<button type="button" id="setupPause">${routine.paused?T('Resume','Tiếp tục'):T('Pause','Tạm dừng')}</button>`:''}</div>${locked?`<button type="button" id="setupEarlyClose">${T('Finish today early','Kết thúc ngày sớm')}</button>`:''}</div>`:''}</form>`);
+ $('#close').style.display=first?'none':'';
+ const inputs={shop:$('#setupShop'),owner:$('#setupOwner'),open:$('#setupOpen'),close:$('#setupClose')};
+ for(const key of Object.keys(inputs))inputs[key].value=values[key]||'';
+ const collect=()=>({shop:inputs.shop.value.trim(),owner:inputs.owner.value.trim(),open:inputs.open.value,close:inputs.close.value});
+ function apply(mode,resetPreview=false){
+  const v=collect();if(!v.shop||!v.owner){$('#setupNotice').textContent=T('Please enter both names.','Em hãy điền cả hai tên nhé.');return}
+  if(!validShopHours(v.open,v.close)){$('#setupNotice').textContent=T('Closing must be after opening on the same day.','Giờ đóng phải sau giờ mở trong cùng ngày.');return}
+  shopName=v.shop.slice(0,28);profile.name=v.owner.slice(0,24);const wasFirst=!profile.completed;profile.completed=true;
+  try{localStorage.setItem(nameKey,shopName);localStorage.setItem(profileKey,JSON.stringify(profile))}catch{}
+  if(!locked){
+   const changed=routine.open!==v.open||routine.close!==v.close||routine.clock!==mode||!routine.enabled;
+   routine.open=v.open;routine.close=v.close;routine.enabled=true;routine.clock=mode;
+   if(resetPreview&&mode==='preview'){routine.minute=180;routine.cycle++;routine.paused=false}
+   else if(mode==='real')routine.paused=false;
+   if(changed||resetPreview||wasFirst){prepToken++;prepKey='';prepStage='';bubble({el:ownerEl},'')}
+   userPrefs.mode='auto';prefSave();rsave();
+  }
+  renameRender();$('#close').style.display='';close();routineTick(false);toast(T('Your shop is ready!','Tiệm hoa đã sẵn sàng!'));
+ }
+ $('#setupForm').onsubmit=e=>{e.preventDefault();apply(first?'real':routine.clock)};
+ if($('#setupReal'))$('#setupReal').onclick=()=>apply('real');
+ if($('#setupPreview'))$('#setupPreview').onclick=()=>apply('preview',true);
+ if($('#setupPause'))$('#setupPause').onclick=()=>{routine.paused=!routine.paused;rsave();setupPanel(false,collect())};
+ if($('#setupEarlyClose'))$('#setupEarlyClose').onclick=()=>{baseStart();if(state.live?.closing){close();routineHud()}};
+ document.querySelectorAll('[data-setup-lang]').forEach(b=>b.onclick=()=>{const draft=collect();setLanguage(b.dataset.setupLang);setupPanel(first,draft)});
+}
+const closeBeforeSetup=close;
+close=function(){if(active==='setup'&&!profile.completed)return;$('#close').style.display='';closeBeforeSetup()};
+const setupOpenBefore=open;
+open=function(name){if(name==='setup'||name==='schedule'||name==='rename')setupPanel();else setupOpenBefore(name)};
+const setupLanguageBefore=setLanguage;
+setLanguage=function(lang){setupLanguageBefore(lang);if(active==='setup'&&!$('#overlay').hidden){const draft={shop:$('#setupShop')?.value||shopName,owner:$('#setupOwner')?.value||profile.name,open:$('#setupOpen')?.value||routine.open,close:$('#setupClose')?.value||routine.close};setupPanel(!profile.completed,draft)}};
+if(!profile.completed)setupPanel(true);
+
+Object.assign(viMap,{'Tap a customer who needs help to prioritize service':'Bấm vào khách cần hỗ trợ để ưu tiên phục vụ','Need help, please!':'Cần tư vấn ạ!','How can I help?':'Em có thể giúp gì ạ?','Getting advice…':'Đang được tư vấn…','Thank you!':'Cảm ơn ạ!','Putting flowers in basket…':'Đang cho hoa vào giỏ…','Ready to wrap!':'Nhờ gói hoa ạ!','Waiting for wrapping…':'Đang chờ gói hoa…','Wrapping flowers…':'Đang gói hoa…','Ready for checkout':'Sẵn sàng thanh toán','Checking out…':'Đang tính tiền…'});
+localeRender();
+
+// The original shop art is preserved. Render transparent exterior and glazing
+// in the playable scene without altering its furniture, sprite coordinates or source asset.
+function createShopScenery(){
+ const source=document.getElementById('shopSource'),canvas=document.getElementById('shopScenery');
+ const render=()=>{
+  const w=source.naturalWidth,h=source.naturalHeight;if(w!==1670||h!==942)return;
+  canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)return;
+  ctx.drawImage(source,0,0);const frame=ctx.getImageData(0,0,w,h),pixels=frame.data,n=w*h,queue=new Int32Array(n),removed=new Uint8Array(n);
+  function flood(seeds,allowed,region){
+   let read=0,write=0;const [x0,y0,x1,y1]=region;
+   function enqueue(x,y){if(x<x0||x>=x1||y<y0||y>=y1)return;const i=y*w+x;if(removed[i]||!allowed(i*4))return;removed[i]=1;queue[write++]=i}
+   for(const [x,y] of seeds)enqueue(x,y);
+   while(read<write){const i=queue[read++],x=i%w,y=(i/w)|0;enqueue(x-1,y);enqueue(x+1,y);enqueue(x,y-1);enqueue(x,y+1)}
+  }
+  const outside=(i)=>{const r=pixels[i],g=pixels[i+1],b=pixels[i+2];return r>=241&&g>=229&&b>=210&&r-g<22&&g-b<29};
+  const border=[];for(let x=0;x<w;x+=8)border.push([x,0],[x,h-1]);for(let y=0;y<h;y+=8)border.push([0,y],[w-1,y]);border.push([95,410]);
+  flood(border,outside,[0,0,w,h]);
+  const glass=(i)=>{const r=pixels[i],g=pixels[i+1],b=pixels[i+2];return r>145&&g>145&&b>55&&r-g<39&&g-b<130};
+  flood([[453,276],[491,270],[525,267],[542,290],[419,284],[505,301],[439,313],[546,338],[500,348],[442,361],[397,379],[546,397],[500,407],[442,421],[384,435]],glass,[340,235,581,470]);
+  flood([[790,213],[829,207],[863,205],[874,230],[755,222],[842,238],[777,249],[735,254],[883,281],[782,285],[837,290],[780,324],[840,341],[728,305],[892,335],[732,353]],glass,[690,175,930,412]);
+  // Clean the pale outlines of the painted bushes, without crossing the brown window frames.
+  for(let pass=0;pass<3;pass++){
+   const edge=[];
+   for(const [x0,y0,x1,y1] of [[340,235,581,470],[690,175,930,412]])for(let y=y0+1;y<y1-1;y++)for(let x=x0+1;x<x1-1;x++){
+    const i=y*w+x,j=i*4,r=pixels[j],g=pixels[j+1],b=pixels[j+2];
+    if(!removed[i]&&(removed[i-1]||removed[i+1]||removed[i-w]||removed[i+w])&&g>112&&r-g<48&&g-b<140&&b>42)edge.push(i);
+   }
+   for(const i of edge)removed[i]=1;
+  }
+  for(let i=0;i<n;i++)if(removed[i])pixels[i*4+3]=0;
+  ctx.putImageData(frame,0,0);source.classList.add('scenery-ready');canvas.classList.add('ready');
+  // A new terracotta pot, retaining the original lavender stems and outdoor placement.
+  const clayPot=new Image();clayPot.onload=()=>ctx.drawImage(clayPot,365,688,445,360,1388,749,60,43);clayPot.src='lavender-clay-pot.png';
+ };
+ if(source.complete&&source.naturalWidth)render();else source.addEventListener('load',render,{once:true});
+}
+createShopScenery();
+// The climate follows shop days, with a separate freely selectable visual preview.
+const climateKey='lunar-climate-v1';
+const seasons=[
+ {id:'spring',en:'Spring',vi:'Mùa xuân',icon:'🌷',color:'#f6dedc'},
+ {id:'summer',en:'Summer',vi:'Mùa hạ',icon:'🌿',color:'#dbe9c7'},
+ {id:'autumn',en:'Autumn',vi:'Mùa thu',icon:'🍂',color:'#f6d3ad'},
+ {id:'winter',en:'Winter',vi:'Mùa đông',icon:'❄',color:'#dbe6ef'}
+];
+const climates=[
+ {id:'clear',en:'Clear skies',vi:'Trời quang',icon:'☀',color:'#f7e9b9'},
+ {id:'hot',en:'Very sunny',vi:'Nắng gắt',icon:'☀️',color:'#f8d19c'},
+ {id:'rain',en:'Rainy day',vi:'Ngày mưa',icon:'🌧',color:'#d5e1eb'},
+ {id:'snow',en:'Snowfall',vi:'Tuyết rơi',icon:'❄️',color:'#e1ebf2'}
+];
+let climatePrefs=readLocal(climateKey,{season:'auto',weather:'auto'});
+const climateSave=()=>{try{localStorage.setItem(climateKey,JSON.stringify(climatePrefs))}catch{}};
+function activeClimate(){
+ const n=Math.max(1,Number(state.day)||1);
+ const season=seasons.find(s=>s.id===climatePrefs.season)||seasons[Math.floor((n-1)/7)%4];
+ // The same shop day keeps the same weather after reloading.
+ const pattern=season.id==='winter'?['clear','snow','snow','clear','rain','snow','clear']:season.id==='summer'?['clear','hot','hot','rain','clear','hot','rain']:['clear','clear','rain','clear','hot','rain','clear'];
+ const weather=climates.find(w=>w.id===climatePrefs.weather)||climates.find(w=>w.id===pattern[(n-1)%7]);
+ return {season,weather};
+}
+function climateRender(){
+ const {season,weather}=activeClimate(),root=document.documentElement;
+ const changed=root.dataset.season!==season.id||root.dataset.weather!==weather.id;
+ if(changed)for(const p of Object.values(pets)){p.climateShift=true;}
+ if(root.dataset.season!==season.id)root.dataset.season=season.id;
+ if(root.dataset.weather!==weather.id)root.dataset.weather=weather.id;
+ const phase=currentPhase(),daylight=['morning','noon','afternoon'].includes(phase.id);
+ const greeting=weather.id==='rain'?T('Rain softly taps the windows.','Mưa rơi tí tách ngoài cửa sổ.'):weather.id==='snow'?T('Snowflakes drift past the windows.','Tuyết lặng lẽ rơi ngoài cửa sổ.'):weather.id==='hot'&&daylight?T('Golden sunshine warms the shop.','Nắng vàng rực rỡ trước tiệm.'):tr(phase.greeting);
+ if($('#greeting').textContent!==greeting)$('#greeting').textContent=greeting;
+ const button=$('#climateOpen');if(button){const label=season.icon+' '+T(season.en,season.vi),description=weather.icon+' '+T(weather.en,weather.vi);
+ if($('#climateSeason').textContent!==label)$('#climateSeason').textContent=label;
+ if($('#climateWeather').textContent!==description)$('#climateWeather').textContent=description;
+ }
+}
+function climatePanel(){
+ active='climate';const {season,weather}=activeClimate();
+ const grid=(items,type,selected)=>'<div class="climate-grid">'+items.map(o=>'<button class="climate-choice '+(selected===o.id?'selected':'')+'" data-climate-type="'+type+'" data-climate-id="'+o.id+'" style="--climate-card:'+o.color+'"><span>'+o.icon+'</span>'+T(o.en,o.vi)+'</button>').join('')+'</div>';
+ const auto=(type,desc)=>'<button class="climate-auto" data-climate-type="'+type+'" data-climate-id="auto"><span>'+T('Automatic','Tự động')+'<small>'+desc+'</small></span><b>'+(climatePrefs[type]==='auto'?'✓':'○')+'</b></button>';
+ panel(T('Seasons & weather','Bốn mùa & thời tiết'),T('Choose the mood for your little flower shop.','Chọn phong cảnh cho tiệm hoa nhỏ của em.'),'<div class="climate-section"><h3>'+T('Season','Mùa')+'</h3>'+auto('season',T('A new season every seven shop days','Đổi mùa sau mỗi 7 ngày trong game'))+grid(seasons,'season',season.id)+'<h3>'+T('Weather','Thời tiết')+'</h3>'+auto('weather',T('Weather changes with each shop day','Thời tiết thay đổi theo ngày trong game'))+grid(climates,'weather',weather.id)+'</div><p class="climate-note">'+T('Weather is simulated. It changes scenery, furnishings, pet outfits and routines, not sales or opening hours.','Thời tiết mô phỏng làm thay đổi cảnh quan, đồ dùng, trang phục và thói quen của thú cưng; không ảnh hưởng doanh thu hay giờ mở cửa.')+'</p><div class="actions"><button data-close>'+T('Back to shop','Quay lại tiệm')+'</button></div>');
+ document.querySelectorAll('[data-climate-type]').forEach(b=>b.onclick=()=>{climatePrefs[b.dataset.climateType]=b.dataset.climateId;climateSave();climateRender();climatePanel()});
+}
+const openBeforeClimate=open;open=function(name){if(name==='climate')climatePanel();else openBeforeClimate(name)};
+const languageBeforeClimate=setLanguage;setLanguage=function(lang){languageBeforeClimate(lang);climateRender();if(active==='climate'&&!$('#overlay').hidden)climatePanel()};
+const climateTimeBefore=timeUpdate;timeUpdate=function(date){climateTimeBefore(date);climateRender()};
+const climateSyncBefore=sync;sync=function(){climateSyncBefore();climateRender()};
+Object.assign(viMap,{'Seasons and weather':'Bốn mùa và thời tiết'});
+climateRender();setInterval(climateRender,10000);
+const petOutfitPreloads=['spring','summer','autumn','winter'].map(season=>{const image=new Image();image.src='pets-'+season+'.png';return image;});
+// Lightweight live precipitation and seasonal drifting petals, behind the shop's transparent windows.
+const climateCanvas=$('#weatherCanvas'),climateCtx=climateCanvas.getContext('2d');
+let climateParticles=[],previousWeather='',previousSeason='',climateLast=0;
+const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
+function resizeClimateCanvas(){
+ const r=climateCanvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);
+ if(r.width&&r.height){climateCanvas.width=Math.round(r.width*dpr);climateCanvas.height=Math.round(r.height*dpr);climateCtx.setTransform(dpr,0,0,dpr,0,0);}
+}
+new ResizeObserver(resizeClimateCanvas).observe(climateCanvas);
+function animateClimate(t){
+ const dt=Math.min(40,t-climateLast||16)/16.67;climateLast=t;
+ const {season,weather}=activeClimate(),w=climateCanvas.clientWidth,h=climateCanvas.clientHeight;
+ if(w&&h){
+  climateCtx.clearRect(0,0,w,h);
+  const type=weather.id==='rain'?'rain':weather.id==='snow'?'snow':season.id==='autumn'?'leaf':season.id==='spring'?'petal':'none';
+  if(previousWeather!==type||previousSeason!==season.id){
+   previousWeather=type;previousSeason=season.id;
+   const count=type==='rain'?175:type==='snow'?76:type==='leaf'?15:type==='petal'?30:0;
+   climateParticles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random(),r:Math.random()*6.28,drift:Math.random()*1.4-.7}));
+  }
+  for(const p of climateParticles){
+   climateCtx.save();
+   if(type==='rain'){const l=11+p.z*13;climateCtx.strokeStyle='rgba(218,235,247,'+(.45+p.z*.30)+')';climateCtx.lineWidth=1+p.z*.65;climateCtx.lineCap='round';climateCtx.beginPath();climateCtx.moveTo(p.x,p.y);climateCtx.lineTo(p.x-4-p.z*5,p.y+l);climateCtx.stroke();if(!motionQuery.matches){p.x-=1.8*dt;p.y+=(8+p.z*8)*dt;}}
+   else if(type==='snow'){climateCtx.fillStyle='rgba(255,252,246,'+(.55+p.z*.35)+')';climateCtx.beginPath();climateCtx.arc(p.x,p.y,1.2+2*p.z,0,Math.PI*2);climateCtx.fill();if(!motionQuery.matches){p.x+=Math.sin(t/1500+p.r)*.55*dt;p.y+=(.65+p.z*.9)*dt;}}
+   else{climateCtx.translate(p.x,p.y);climateCtx.rotate(p.r);climateCtx.fillStyle=type==='leaf'?['#d79b4a','#c26e47','#efb45d'][Math.floor(p.z*3)]:['#d98ca3','#f1bdcb','#fff0ed'][Math.floor(p.z*3)];climateCtx.globalAlpha=.68;climateCtx.beginPath();climateCtx.ellipse(0,0,type==='leaf'?3.7:2.8,1.7+p.z,0,0,Math.PI*2);climateCtx.fill();if(!motionQuery.matches){p.r+=.008*dt;p.x+=(.3+p.drift)*dt;p.y+=(.3+p.z*.5)*dt;}}
+   climateCtx.restore();
+   if(p.x< -30)p.x=w+20;if(p.x>w+30)p.x=-20;if(p.y>h+15){p.y=-20;p.x=Math.random()*w}
+  }
+ }
+ requestAnimationFrame(animateClimate);
+}
+requestAnimationFrame(animateClimate);
+
+</script></body></html>
