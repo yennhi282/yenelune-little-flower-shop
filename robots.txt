@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yenelune-little-flower-shop.vercel.app/sitemap.xml
