@@ -1,0 +1,35 @@
+digraph G {
+graph [bgcolor="#fffaf2", pad="0.30", nodesep="0.45", ranksep="0.55", dpi=150, labelloc="t", fontname="DejaVu Serif", fontsize=19, fontcolor="#533f4c"];
+node [fontname="DejaVu Sans", fontsize=12, color="#a99087", fontcolor="#4a3841", penwidth=1.2, style=filled, fillcolor="#f3dbdf"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#78687e", fontcolor="#5f4c63", penwidth=1.25, arrowsize=0.7, labeldistance=1.65, labelangle=32];
+rankdir=TB;
+
+label="ACTIVITY DIAGRAM\nHoạt động một ngày bán hàng";
+node [shape=box,style="rounded,filled",fillcolor="#fff1db",margin="0.18,0.12"];
+start [shape=circle,label="",width=.24,fixedsize=true,fillcolor="#533f4c",color="#533f4c"];
+prepare [label="Chuẩn bị mở tiệm\nNhập hàng, chỉnh giá"];
+ready [shape=diamond,style=filled, fillcolor="#e4ddee",label="Đến giờ, đã\nchuẩn bị, có hàng?"];
+open [label="Mở phiên bán hàng\nSinh hàng chờ khách",fillcolor="#e4eddb"];
+incoming [label="Khách vào, xem hàng\nvà được tư vấn nếu cần"];
+buy [shape=diamond,style=filled, fillcolor="#e4ddee", label="Khách đồng ý mua\nvà còn hàng?"];
+sell [label="Giữ hàng · gói · thanh toán\nCập nhật stock, xu, revenue",fillcolor="#e4eddb"];
+reject [label="Không mua\nGhi điểm hài lòng",fillcolor="#f3dbdf"];
+merge [shape=diamond,style=filled,label="",width=.25,height=.25,fixedsize=true,fillcolor="#e4ddee"];
+next [shape=diamond,style=filled,fillcolor="#e4ddee",label="Đến giờ đóng\nhoặc kết thúc sớm?"];
+close [label="Dừng nhận khách mới\nChờ xử lý khách bên trong"];
+ledger [label="Tổng kết ledger\nLưu dữ liệu, ngày + 1",fillcolor="#f3dbdf"];
+end [shape=doublecircle,label="",width=.31,fixedsize=true,fillcolor="#533f4c",color="#533f4c"];
+start -> prepare -> ready;
+ready -> prepare [label="chưa"];
+ready -> open [label="có"];
+open -> incoming -> buy;
+buy -> sell [label="có"];
+buy -> reject [label="không"];
+sell -> merge;
+reject -> merge;
+merge -> next;
+next -> incoming [label="không / còn khách",constraint=false];
+next -> close [label="có"];
+close -> ledger -> end;
+
+}

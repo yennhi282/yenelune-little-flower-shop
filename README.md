@@ -153,3 +153,7 @@ Chưa cấp giấy phép tái sử dụng riêng cho dự án. Repository công 
 © 2026 YENELUNE — Little Flower Shop.
 
 *Small beginnings. Lasting value.*
+
+## UML — Game System Design
+
+[View all 5 UML diagrams](diagrams/uml/README.md)

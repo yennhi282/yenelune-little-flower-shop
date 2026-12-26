@@ -1,0 +1,24 @@
+digraph G {
+graph [bgcolor="#fffaf2", pad="0.30", nodesep="0.45", ranksep="0.55", dpi=150, labelloc="t", fontname="DejaVu Serif", fontsize=19, fontcolor="#533f4c"];
+node [fontname="DejaVu Sans", fontsize=12, color="#a99087", fontcolor="#4a3841", penwidth=1.2, style=filled, fillcolor="#f3dbdf"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#78687e", fontcolor="#5f4c63", penwidth=1.25, arrowsize=0.7, labeldistance=1.65, labelangle=32];
+rankdir=TB;
+
+label="UML CONCEPTUAL CLASS DIAGRAM\nMô hình đối tượng kinh doanh";
+node [shape=record, style=filled, fillcolor="#f4e1e5", fontsize=12, margin="0.12,0.08"];
+state [label="{GameState|day : number\lcoins : number\lhappy : number\lboost : boolean\lcaseDone : boolean\lhistory[]\llive\llast\l}",fillcolor="#e4ddee"];
+product [label="{Product|name : string\lcost : number\lprice : number\lstock : number\lideal : number\l}"];
+live [label="{LiveSession|token : string\lday : number\lclosing : boolean\lrevenue : number\lcogs : number\lmarketingCost : number\lhappyTotal : number\l}"];
+cust [label="{CustomerRecord|id : string\ltype : number\lroll : number\lhelpWanted : boolean\ldone : boolean\lpurchased : boolean\l}",fillcolor="#e4eddb"];
+ledger [label="{DailyLedger|day : number\lrevenue : number\lcogs : number\lfixed : number\lmarketingCost : number\lprofit : number\lvisits : number\lsold : number\l}",fillcolor="#fff1db"];
+row [label="{SalesRow|name : string\licon : string\lqty : number\lrevenue : number\l}"];
+state -> product [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="5",label="products"];
+state -> live [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..1",label="live"];
+state -> ledger [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..*",label="history"];
+live -> cust [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="0..*",label="queue"];
+live -> row [dir=both,arrowtail=diamond,arrowhead=none,taillabel="1",headlabel="5",label="rows"];
+ledger -> row [arrowhead=none,label="rows",taillabel="1",headlabel="5"];
+cust -> product [style=dashed,arrowhead=open,label="type index"];
+live -> ledger [style=dashed,arrowhead=open,label="tổng kết ngày"];
+
+}

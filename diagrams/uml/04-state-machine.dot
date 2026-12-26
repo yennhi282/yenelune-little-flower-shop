@@ -1,0 +1,25 @@
+digraph G {
+graph [bgcolor="#fffaf2", pad="0.30", nodesep="0.45", ranksep="0.55", dpi=150, labelloc="t", fontname="DejaVu Serif", fontsize=19, fontcolor="#533f4c"];
+node [fontname="DejaVu Sans", fontsize=12, color="#a99087", fontcolor="#4a3841", penwidth=1.2, style=filled, fillcolor="#f3dbdf"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#78687e", fontcolor="#5f4c63", penwidth=1.25, arrowsize=0.7, labeldistance=1.65, labelangle=32];
+rankdir=TB;
+
+label="STATE MACHINE DIAGRAM\nTrạng thái vận hành tiệm";
+node [shape=box,style="rounded,filled",fillcolor="#fff1db",margin="0.20,0.17"];
+start [shape=circle,label="",width=.25,fixedsize=true,fillcolor="#533f4c",color="#533f4c"];
+closed [label="CLOSED\nKhông có phiên live",fillcolor="#f3dbdf"];
+preparing [label="PREPARING\nprepStage = working/ready",fillcolor="#e4ddee"];
+open [label="OPEN\nstate.live && !closing",fillcolor="#e4eddb"];
+closing [label="CLOSING\nstate.live.closing",fillcolor="#fff1db"];
+ledger [label="DAY COMPLETED\nfinishLiveDay()",fillcolor="#f3dbdf"];
+start -> closed [label="setup hoàn thành"];
+closed -> preparing [label="đến thời gian chuẩn bị"];
+preparing -> open [label="đã sẵn sàng + đến giờ + có hàng"];
+preparing -> closed [label="ngoài lịch chuẩn bị",constraint=false];
+closed -> open [label="mở thủ công nếu lịch tắt\n[có hàng]",constraint=false];
+open -> closing [label="đến giờ đóng / xác nhận đóng sớm"];
+open -> ledger [label="phiên thủ công đã hết khách",constraint=false];
+closing -> ledger [label="không còn khách cần xử lý"];
+ledger -> closed [label="lưu, live = null, ngày + 1",constraint=false];
+
+}
