@@ -1,0 +1,37 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#fffaf2", pad="0.32", nodesep="0.35", ranksep="0.42", dpi=135, labelloc="t", label="KIẾN TRÚC KỸ THUẬT / TECHNICAL ARCHITECTURE", fontname="DejaVu Serif", fontsize=22, fontcolor="#533f4c"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#a99087", fontcolor="#4a3841", penwidth=1.1, margin="0.22,0.14"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#88728a", fontcolor="#6e5c6e", penwidth=1.35, arrowsize=0.7];
+player [label="Người chơi
+Player", fillcolor="#f3dbdf"];
+ui [label="HTML DOM + CSS
+HUD · toolbar · modal", fillcolor="#fff3df"];
+logic [label="Vanilla JavaScript
+Game logic & state", fillcolor="#e4ddee"];
+shop [label="Business simulation
+Khách · hàng · giá · ledger", fillcolor="#e4eddb"];
+craft [label="Xưởng hoa & quà
+Moon Garden", fillcolor="#e4eddb"];
+env [label="Time · seasons · pets
+Scene & navigation", fillcolor="#e4eddb"];
+render [label="CSS sprites + Canvas 2D
+Dựng cảnh và chuyển động", fillcolor="#fff3df"];
+storage [label="localStorage
+8 nhóm dữ liệu", fillcolor="#e6d0b9"];
+assets [label="32 PNG gốc
+Ảnh tương đối tại root", fillcolor="#f3dbdf"];
+host [label="Vercel / Static host
+index.html + PNG", fillcolor="#fff3df"];
+player -> ui [label="tương tác"];
+ui -> logic [label="event"];
+logic -> shop [label=""];
+logic -> craft [label=""];
+logic -> env [label=""];
+shop -> storage [label="lưu"];
+craft -> storage [label="lưu"];
+env -> render [label=""];
+logic -> ui [label="cập nhật HUD"];
+assets -> render [label=""];
+host -> assets [label="phục vụ tệp"];
+host -> ui [label=""];
+}

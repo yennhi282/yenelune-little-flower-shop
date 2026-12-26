@@ -1,0 +1,32 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#fffaf2", pad="0.32", nodesep="0.35", ranksep="0.42", dpi=135, labelloc="t", label="HÀNH TRÌNH KHÁCH / CUSTOMER LIFECYCLE", fontname="DejaVu Serif", fontsize=22, fontcolor="#533f4c"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#a99087", fontcolor="#4a3841", penwidth=1.1, margin="0.22,0.14"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#88728a", fontcolor="#6e5c6e", penwidth=1.35, arrowsize=0.7];
+queue [label="Customer queue
+Pump tối đa 3 khách", fillcolor="#e4ddee"];
+browse [label="Vào tiệm · xem hàng", fillcolor="#fff3df"];
+help [label="Tư vấn nếu cần
+Staff queue", fillcolor="#f3dbdf"];
+decision [label="Quyết định mua
+Giá + roll ngẫu nhiên + stock", fillcolor="#e4ddee"];
+pick [label="Giữ phần hàng chọn
+Ghi giá và giá vốn", fillcolor="#e4eddb"];
+wrap [label="Chờ gói · đóng túi
+Vào hàng chờ checkout", fillcolor="#fff3df"];
+settle [label="Thanh toán
+Giảm kho · cộng xu/doanh thu", fillcolor="#e4eddb"];
+reject [label="Không mua
+Hết hàng / quá đắt", fillcolor="#f3dbdf"];
+leave [label="Rời tiệm
+Ghi kết quả · happiness", fillcolor="#e6d0b9"];
+queue -> browse [label=""];
+browse -> help [label="có yêu cầu"];
+browse -> decision [label="không cần"];
+help -> decision [label=""];
+decision -> pick [label="mua"];
+decision -> reject [label="không mua"];
+pick -> wrap [label=""];
+wrap -> settle [label=""];
+settle -> leave [label=""];
+reject -> leave [label=""];
+}

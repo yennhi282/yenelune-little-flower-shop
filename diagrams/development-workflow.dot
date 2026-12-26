@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#fffaf2", pad="0.32", nodesep="0.35", ranksep="0.42", dpi=135, labelloc="t", label="QUY TRÌNH PHÁT TRIỂN\nDEVELOPMENT WORKFLOW", fontname="DejaVu Serif", fontsize=22, fontcolor="#533f4c"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#a99087", fontcolor="#4a3841", penwidth=1.1, margin="0.22,0.14"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#88728a", fontcolor="#6e5c6e", penwidth=1.35, arrowsize=0.7];
+concept [label="Ý tưởng
+Concept", fillcolor="#f3dbdf"];
+design [label="Thiết kế
+Game & asset design", fillcolor="#fff3df"];
+prototype [label="Prototype
+HTML · CSS · JS", fillcolor="#e4ddee"];
+simulation [label="Mô phỏng
+Business & interactions", fillcolor="#e4eddb"];
+test [label="Kiểm thử
+Playtest", fillcolor="#fff3df"];
+release [label="Phát hành
+GitHub · Vercel", fillcolor="#f3dbdf"];
+iterate [label="Cải tiến
+Feedback & roadmap", fillcolor="#e4ddee"];
+concept -> design [label=""];
+design -> prototype [label=""];
+prototype -> simulation [label=""];
+simulation -> test [label=""];
+test -> release [label="khi đạt"];
+release -> iterate [label=""];
+iterate -> design [label="vòng cập nhật"];
+}

@@ -1,0 +1,31 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#fffaf2", pad="0.32", nodesep="0.35", ranksep="0.42", dpi=135, labelloc="t", label="VÒNG LẶP NGÀY / CORE GAMEPLAY LOOP", fontname="DejaVu Serif", fontsize=22, fontcolor="#533f4c"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#a99087", fontcolor="#4a3841", penwidth=1.1, margin="0.22,0.14"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#88728a", fontcolor="#6e5c6e", penwidth=1.35, arrowsize=0.7];
+setup [label="Thiết lập tiệm (lần đầu)
+Tên · ngôn ngữ · giờ", fillcolor="#f3dbdf"];
+closed [label="ĐÓNG CỬA / CLOSED
+Chỉnh giá · nhập hàng · sáng tạo", fillcolor="#fff3df"];
+prep [label="CHUẨN BỊ / PREPARING
+Dọn tiệm · sắp hoa · treo biển", fillcolor="#e4ddee"];
+opened [label="MỞ CỬA / OPEN
+Khách vào · chọn sản phẩm", fillcolor="#e4eddb"];
+service [label="Tư vấn nếu cần
+Gói hoa · thanh toán", fillcolor="#fff3df"];
+end [label="Chốt ngày
+Ngừng nhận khách mới", fillcolor="#e4ddee"];
+ledger [label="Ledger
+Doanh thu · chi phí · lợi nhuận", fillcolor="#f3dbdf"];
+adjust [label="Đánh giá & điều chỉnh
+Ngày tiếp theo", fillcolor="#e4eddb"];
+setup -> closed [label=""];
+closed -> prep [label="trước giờ mở"];
+prep -> opened [label="đúng giờ, có hàng"];
+opened -> service [label="nếu khách mua"];
+service -> opened [label="còn thời gian"];
+opened -> end [label="đến giờ / đóng sớm"];
+service -> end [label="khi closing"];
+end -> ledger [label="xử lý xong khách"];
+ledger -> adjust [label=""];
+adjust -> closed [label="lặp"];
+}
